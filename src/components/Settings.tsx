@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import GlassBox from "./GlassBox";
 import { getSetting, updateSetting } from "../utils/config";
 import CategoryDropdown from "./parts/CategoryDropdown";
@@ -18,7 +18,6 @@ export default function Settings() {
     });
     const aboutModalState = useOverlayState();
     const [serverContent, setServerContent] = useState("");
-    const server = useRef<HTMLInputElement>(null);
 
     const getSettings = async () => {
         const serverAddress = await getSetting("server");
@@ -33,7 +32,7 @@ export default function Settings() {
     }
 
     function closeSettingsModal() {
-        void updateSetting("server", server.current?.value ?? "https://localhost:5000");
+        void updateSetting("server", serverContent ?? "https://localhost:5000");
     }
 
     return (
@@ -60,7 +59,7 @@ export default function Settings() {
                     <BarsIcon />
                 </Button>
             </div>
-            <SettingsModal modalState={settingsModalState} server={server} serverContent={serverContent} />
+            <SettingsModal modalState={settingsModalState} serverContent={serverContent} setServerContent={setServerContent} />
             <AboutModal modalState={aboutModalState} />
         </GlassBox>
     );

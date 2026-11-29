@@ -2,30 +2,30 @@ import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, Togg
 import { type Solve } from "../../utils/interfaces/Solve";
 import { ThreeCubeIcon } from "../icons/icons";
 import { formatTimer, getFormattedTime, SetSolveListData } from "../../utils/data";
-import { setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
+import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";
-import { useContext, useRef } from "react";
+import { useContext, useState } from "react";
 import { Status } from "../../utils/enums/Status";
 
 export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateReturn, solve: Solve }) => {
     const setSolveListData = useContext(SetSolveListData);
-    const plusTwoInputRef = useRef<HTMLInputElement>(null);
-    const scrambleInputRef = useRef<HTMLInputElement>(null);
-    const noteInputRef = useRef<HTMLTextAreaElement>(null);
+    const [plusTwoCount, setPlusTwoCount] = useState(solve.plusTwo);
+    const [scrambleText, setScrambleText] = useState(solve.scramble);
+    const [noteText, setNoteText] = useState(solve.note);
 
     const updateSolve = async (solve: Solve) => {
-        const p2res = await setPlusTwo(solve.id, Number(plusTwoInputRef.current?.value ?? solve.plusTwo));
-        const nres = await setNote(solve.id, String(noteInputRef.current?.value ?? solve.note));
-        const sres = await setScramble(solve.id, String(scrambleInputRef.current?.value ?? solve.scramble));
+        const p2res = await setPlusTwo(solve.id, plusTwoCount);
+        const nres = await setNote(solve.id, noteText);
+        const sres = await setScramble(solve.id, scrambleText);
         if (p2res.status == Status.Success && nres.status == Status.Success && sres.status == Status.Success) {
             setSolveListData({
                 type: "editSolve",
                 data: {
                     id: solve.id,
                     data: {
-                        plusTwo: Number(plusTwoInputRef.current?.value),
-                        note: noteInputRef.current?.value,
-                        scramble: scrambleInputRef.current?.value,
+                        plusTwo: plusTwoCount,
+                        note: noteText,
+                        scramble: scrambleText,
                     },
                 },
             });
@@ -64,9 +64,17 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                         </Modal.Heading>
                     </Modal.Header>
                     <Modal.Body className="grid grid-cols-3 gap-3">
-                        <Input fullWidth className="col-span-full" defaultValue={he.decode(solve.scramble)} variant="secondary" ref={scrambleInputRef}>
+                        <Input
+                            fullWidth
+                            className="col-span-full"
+                            defaultValue={he.decode(solve.scramble)}
+                            variant="secondary"
+                            onChange={(e) => {
+                                setScrambleText(e.target.value);
+                            }}
+                        >
                         </Input>
-                        <Input type="number" min={0} max={9} fullWidth ref={plusTwoInputRef} defaultValue={solve.plusTwo} variant="secondary">
+                        <Input type="number" min={0} max={9} fullWidth defaultValue={solve.plusTwo} variant="secondary" onChange={e => setPlusTwoCount(Number(e.target.value))}>
                         </Input>
                         <ToggleButton
                             defaultSelected={solve.dnf}
@@ -90,6 +98,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                             fullWidth
                             variant="danger"
                             onPress={() => {
+                                void deleteSolve(solve.id);
                                 setSolveListData({
                                     type: "remove",
                                     data: solve,
@@ -99,7 +108,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                         >
                             Delete
                         </Button>
-                        <TextArea defaultValue={solve.note} className="col-span-full" variant="secondary" ref={noteInputRef} />
+                        <TextArea defaultValue={solve.note} className="col-span-full" variant="secondary" onChange={e => setNoteText(e.target.value)} />
                     </Modal.Body>
                     <Modal.Footer />
                 </Modal.Dialog>

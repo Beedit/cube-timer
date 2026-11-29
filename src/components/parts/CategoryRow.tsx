@@ -3,10 +3,12 @@ import type { Category } from "../../utils/interfaces/Category";
 import { BinIcon } from "../icons/icons";
 import { useContext } from "react";
 import { SetCategoryData } from "../../utils/data";
+import { deleteCategory } from "../../utils/api";
 
 const CategoryRow = ({ category }: { category: Category }) => {
     const updateCategory = useContext(SetCategoryData);
     const onClick = (category: Category) => {
+        void deleteCategory(category.categoryName);
         updateCategory({
             type: "remove",
             data: category.categoryName,

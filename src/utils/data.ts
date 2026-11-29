@@ -3,9 +3,8 @@ import cstimer from "cstimer_module";
 import type { Time } from "./interfaces/Time";
 import { isCategory, isCategoryArray, type Category } from "./interfaces/Category";
 import { type CategoryAction } from "./interfaces/actions/CategoryAction";
-import { deleteSolve, getAllCategories, getAllSolves } from "../utils/api";
+import { getAllCategories, getAllSolves } from "./api";
 import { Status } from "../utils/enums/Status";
-import { deleteCategory } from "./api";
 import { createContext, type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
 import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
@@ -52,9 +51,6 @@ const updateCategories = (currentState: Category[], action: CategoryAction) => {
             return currentState;
         }
         case "remove":
-            if (typeof action.data === "string") {
-                void deleteCategory(action.data);
-            }
             return currentState.filter(item => item.categoryName != action.data);
     }
 };
@@ -68,7 +64,6 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
             return currentState;
         }
         case "remove":
-            void deleteSolve(action.data.id);
             return currentState.filter(item => item.id != action.data.id);
         case "editSolve": {
             const x = currentState.find(solve => solve.id == action.data.id);

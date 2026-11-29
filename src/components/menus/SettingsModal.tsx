@@ -1,10 +1,10 @@
 import { Input, Label, Modal, type UseOverlayStateReturn } from "@heroui/react";
 import { CogIcon } from "../icons/icons";
-import type { RefObject } from "react";
 import DefaultCategoryDropdown from "../parts/DefaultCategoryDropdown";
 import { ThemeSelector } from "../parts/ThemeSelector";
+import type { Dispatch, SetStateAction } from "react";
 
-export const SettingsModal = ({ modalState, server, serverContent }: { modalState: UseOverlayStateReturn, server: RefObject<HTMLInputElement | null>, serverContent: string }) => {
+export const SettingsModal = ({ modalState, serverContent, setServerContent }: { modalState: UseOverlayStateReturn, serverContent: string, setServerContent: Dispatch<SetStateAction<string>> }) => {
     return (
         <Modal.Backdrop
             isOpen={modalState.isOpen}
@@ -24,7 +24,7 @@ export const SettingsModal = ({ modalState, server, serverContent }: { modalStat
                     <Modal.Body>
                         <div className="grid grid-cols-1 gap-3">
                             <Label isRequired={true}>Server URL</Label>
-                            <Input placeholder="https://localhost:5000" ref={server} defaultValue={serverContent} variant="secondary" />
+                            <Input placeholder="https://localhost:5000" defaultValue={serverContent} variant="secondary" onChange={e => setServerContent(e.target.value)} />
                             <Label>Default Category</Label>
                             <DefaultCategoryDropdown />
                             <Label>Theme</Label>

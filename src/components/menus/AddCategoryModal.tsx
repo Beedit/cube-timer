@@ -1,7 +1,7 @@
 import { Button, Description, FieldError, Form, Input, Label, ListBox, Modal, Select, Spinner, TextField, toast, type Key, type UseOverlayStateReturn } from "@heroui/react";
 import { CogIcon } from "../icons/icons";
 import data from "../../data/data.json";
-import { useContext, useRef, useState } from "react";
+import { useContext, useState } from "react";
 import { CategoryData, SetCategoryData } from "../../utils/data";
 import { newCategory } from "../../utils/api";
 import { Status } from "../../utils/enums/Status";
@@ -11,7 +11,6 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
     const categories = useContext(CategoryData);
     const updateCategories = useContext(SetCategoryData);
     const [category, setCategory] = useState<Key | null>("3x3");
-    const nameInputRef = useRef<HTMLInputElement>(null);
     const [proposedName, setProposedName] = useState("");
     const [isPending, setPending] = useState(false);
 
@@ -33,7 +32,8 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
 
         // Convert FormData to plain object
         formData.forEach((value, key) => {
-            fdata[key] = JSON.stringify(value);
+            // eslint-disable-next-line @typescript-eslint/no-base-to-string
+            fdata[key] = value.toString();
         });
         const comp = data.competitions.find(value => fdata.categoryType == value.name);
         if (comp) {
@@ -124,7 +124,7 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
                                 onChange={setProposedName}
                             >
                                 <Label>Category Name</Label>
-                                <Input placeholder="Category Name" ref={nameInputRef} />
+                                <Input placeholder="Category Name" />
                                 {duplicateCategoryCheck()
                                     ? (
                                         <FieldError>Name cannot be the same as pre-existing category.</FieldError>
