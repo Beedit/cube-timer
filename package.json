@@ -28,12 +28,10 @@
   },
   "scripts": {
     "dev": "cargo tauri dev",
+    "build": "cargo tauri build",
     "nextdev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
-    "tauri": "cargo tauri"
+    "nextbuild": "next build",
+    "lint": "eslint"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

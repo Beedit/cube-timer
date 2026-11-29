@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "npm run nextdev",
     "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run nextbuild",
     "frontendDist": "../out"
   },
   "app": {
