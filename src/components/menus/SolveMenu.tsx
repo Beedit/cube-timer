@@ -14,9 +14,9 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
     const noteInputRef = useRef<HTMLTextAreaElement>(null);
 
     const updateSolve = async (solve: Solve) => {
-        const p2res = await setPlusTwo(solve.id, Number(plusTwoInputRef.current?.value));
-        const nres = await setNote(solve.id, String(noteInputRef.current?.value));
-        const sres = await setScramble(solve.id, String(scrambleInputRef.current?.value));
+        const p2res = await setPlusTwo(solve.id, Number(plusTwoInputRef.current?.value ?? solve.plusTwo));
+        const nres = await setNote(solve.id, String(noteInputRef.current?.value ?? solve.note));
+        const sres = await setScramble(solve.id, String(scrambleInputRef.current?.value ?? solve.scramble));
         if (p2res.status == Status.Success && nres.status == Status.Success && sres.status == Status.Success) {
             setSolveListData({
                 type: "editSolve",
@@ -24,8 +24,8 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                     id: solve.id,
                     data: {
                         plusTwo: Number(plusTwoInputRef.current?.value),
-                        note: String(noteInputRef.current?.value),
-                        scramble: String(scrambleInputRef.current?.value),
+                        note: noteInputRef.current?.value,
+                        scramble: scrambleInputRef.current?.value,
                     },
                 },
             });
@@ -39,7 +39,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
             isOpen={modalState.isOpen}
             onOpenChange={(isOpen: boolean) => {
                 if (!isOpen) {
-                    updateSolve(solve);
+                    void updateSolve(solve);
                     modalState.close();
                 }
             }}
@@ -80,7 +80,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                                         },
                                     },
                                 });
-                                setDnf(solve.id, isSelected);
+                                void setDnf(solve.id, isSelected);
                             }}
                             className="w-full"
                         >

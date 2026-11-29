@@ -32,7 +32,8 @@
     "build": "cargo tauri build",
     "nextdev": "next dev",
     "nextbuild": "next build",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tauri": "cargo tauri"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

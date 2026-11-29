@@ -4,7 +4,7 @@ import { LinkIcon } from "../icons/icons";
 
 const TauriLink = ({ url, children }: { url: string, children: React.ReactNode }) => {
     return (
-        <Link href={undefined} onClick={() => openUrl(url)} className="gap-3">
+        <Link href={undefined} onClick={() => void openUrl(url)} className="gap-3">
             {children}
             <Link.Icon>
                 <LinkIcon />

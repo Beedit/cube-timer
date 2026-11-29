@@ -1,6 +1,5 @@
 import { Table, TableBody } from "@heroui/react";
 import { useContext, useEffect, useState, type ReactNode } from "react";
-import type { Category } from "../../utils/interfaces/Category";
 import CategoryRow from "./CategoryRow";
 import { CategoryData } from "../../utils/data";
 
@@ -12,7 +11,7 @@ export default function CategoryTable() {
             const nodes: ReactNode[] = [];
 
             categories.forEach((category) => {
-                nodes.push(<CategoryRow category={category as Category} key={category.categoryName} />);
+                nodes.push(<CategoryRow category={category} key={category.categoryName} />);
             });
 
             setChildren(nodes);

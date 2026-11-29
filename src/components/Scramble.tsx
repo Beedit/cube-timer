@@ -3,18 +3,19 @@ import { useContext, useEffect } from "react";
 import GlassBox from "./GlassBox";
 import { SetTimeData, TimeData } from "../utils/data";
 import { getSetting } from "../utils/config";
-import type { Category } from "../utils/interfaces/Category";
+import { isCategory } from "../utils/interfaces/Category";
 export default function Scramble() {
     const time = useContext(TimeData);
     const editTimeData = useContext(SetTimeData);
 
     useEffect(() => {
         const f = async () => {
-            editTimeData({ type: "category", data: await getSetting("defaultCategory") as Category });
+            const defCat = await getSetting("defaultCategory");
+            editTimeData({ type: "category", data: (isCategory(defCat)) ? defCat : { categoryName: "", puzzleType: "333", scrambleLength: 0 } });
             editTimeData({ type: "nextScramble" });
         };
 
-        f();
+        void f();
     }, [editTimeData]);
 
     return (

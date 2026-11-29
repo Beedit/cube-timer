@@ -1,29 +1,44 @@
 import type { TimeAction } from "./interfaces/actions/TimeAction";
 import cstimer from "cstimer_module";
 import type { Time } from "./interfaces/Time";
-import { isCategory, type Category } from "./interfaces/Category";
+import { isCategory, isCategoryArray, type Category } from "./interfaces/Category";
 import { type CategoryAction } from "./interfaces/actions/CategoryAction";
 import { deleteSolve, getAllCategories, getAllSolves } from "../utils/api";
 import { Status } from "../utils/enums/Status";
 import { deleteCategory } from "./api";
 import { createContext, type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
-import { getRealTime, isSolve, type Solve } from "./interfaces/Solve";
+import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
     switch (action.type) {
         case "time":
-            return { ...currentState, time: action.data as number };
+            if (typeof action.data === "number") {
+                return { ...currentState, time: action.data };
+            }
+            return currentState;
         case "date":
-            return { ...currentState, date: action.data as number };
+            if (typeof action.data === "number") {
+                return { ...currentState, date: action.data };
+            }
+            return currentState;
         case "scramble":
-            return { ...currentState, scramble: action.data as string };
+            if (typeof action.data === "string") {
+                return { ...currentState, scramble: action.data };
+            }
+            return currentState;
         case "category": {
-            const cat = action.data as Category;
-            return { ...currentState, category: cat.categoryName as string, puzzle: cat.puzzleType };
+            if (isCategory(action.data)) {
+                const cat = action.data;
+                return { ...currentState, category: cat.categoryName, puzzle: cat.puzzleType };
+            }
+            return { ...currentState };
         }
         case "nextScramble": {
-            return { ...currentState, scramble: cstimer.getScramble(currentState.puzzle) };
+            if (typeof currentState.puzzle === "string") {
+                return { ...currentState, scramble: cstimer.getScramble(currentState.puzzle) };
+            }
+            return { ...currentState };
         }
     }
 };
@@ -37,7 +52,9 @@ const updateCategories = (currentState: Category[], action: CategoryAction) => {
             return currentState;
         }
         case "remove":
-            deleteCategory(action.data as string);
+            if (typeof action.data === "string") {
+                void deleteCategory(action.data);
+            }
             return currentState.filter(item => item.categoryName != action.data);
     }
 };
@@ -51,7 +68,7 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
             return currentState;
         }
         case "remove":
-            deleteSolve(action.data.id);
+            void deleteSolve(action.data.id);
             return currentState.filter(item => item.id != action.data.id);
         case "editSolve": {
             const x = currentState.find(solve => solve.id == action.data.id);
@@ -59,7 +76,7 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
                 return [...currentState.filter(item => item.id != action.data.id), {
                     ...x,
                     ...action.data.data,
-                }];
+                }].sort((a, b) => (a.date > b.date) ? 1 : -1);
             }
             return currentState;
         }
@@ -103,27 +120,33 @@ const getFormattedTime = (solve: Solve) => {
     return formatTimer(getRealTime(solve)) + ((solve.plusTwo > 0) ? "+" : "");
 };
 
-export const timeInitialState = {
+export const timeInitialState: Time = {
     time: 0,
     date: 0,
     scramble: "",
     category: "",
-    puzzle: "",
+    puzzle: "333",
 };
 
 const { status: categoriesStatus, result: categoriesResult } = await getAllCategories();
-export const categoriesInitialState = (categoriesStatus == Status.Success) ? categoriesResult as Category[] : [];
+export const categoriesInitialState = (categoriesStatus == Status.Success && isCategoryArray(categoriesResult)) ? categoriesResult : [];
 
 const { status: solvesStatus, result: solvesResult } = await getAllSolves();
-export const solveListInitialState = (solvesStatus == Status.Success) ? solvesResult as Solve[] : [];
+export const solveListInitialState = (solvesStatus == Status.Success && isSolveArray(solvesResult)) ? solvesResult : [];
 
 export const TimeData = createContext<Time>(timeInitialState);
-export const SetTimeData = createContext<ActionDispatch<[action: TimeAction]>>(() => {});
+export const SetTimeData = createContext<ActionDispatch<[action: TimeAction]>>(() => {
+    return;
+});
 
 export const CategoryData = createContext<Category[]>(categoriesInitialState);
-export const SetCategoryData = createContext<ActionDispatch<[action: CategoryAction]>>(() => {});
+export const SetCategoryData = createContext<ActionDispatch<[action: CategoryAction]>>(() => {
+    return;
+});
 
 export const SolveListData = createContext<Solve[]>(solveListInitialState);
-export const SetSolveListData = createContext<ActionDispatch<[action: SolveListAction]>>(() => {});
+export const SetSolveListData = createContext<ActionDispatch<[action: SolveListAction]>>(() => {
+    return;
+});
 
 export { updateTimeData, formatTimer, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime };

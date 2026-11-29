@@ -6,6 +6,7 @@ import { formatTimer, SetSolveListData, SetTimeData, TimeData } from "../utils/d
 import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { toast } from "@heroui/react";
+import { error } from "@tauri-apps/plugin-log";
 
 export default function Timer() {
     const timeData = useContext(TimeData);
@@ -33,7 +34,7 @@ export default function Timer() {
         setRunning(false);
 
         const solveID = await submit(localTime, Date.now(), timeData.category, timeData.scramble);
-        if (solveID.status == Status.Success && typeof solveID.result === "string") {
+        if (solveID.status == Status.Success && typeof solveID.result === "number") {
             const solve = await getSolveByID(solveID.result);
             if (solve.status == Status.Success && isSolve(solve.result)) {
                 updateSolveList({
@@ -42,7 +43,8 @@ export default function Timer() {
                 });
             }
         } else {
-            toast(`Failed to submit solve because of ${solveID.result}`, { variant: "danger" });
+            toast("Failed to submit solve. Check the console for details.", { variant: "danger" });
+            void error("Failed to submit time: " + String(solveID.result));
         }
         setTimeData({
             type: "time",
@@ -106,7 +108,7 @@ export default function Timer() {
         const f = (key: KeyboardEvent) => {
             if (key.code == "Space" && isRunning && !key.repeat) {
                 setKeyBindCheck(true);
-                stopTimer();
+                void stopTimer();
             }
             return;
         };

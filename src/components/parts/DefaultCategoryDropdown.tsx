@@ -11,7 +11,7 @@ export default function DefaultCategoryDropdown() {
     const categories = useContext(CategoryData);
 
     const onItemClick = (category: Category) => {
-        updateSetting("defaultCategory", category);
+        void updateSetting("defaultCategory", category);
     };
 
     useEffect(() => {

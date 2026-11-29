@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 /**
  * Represents a category in the database
  */
@@ -30,4 +32,8 @@ export const isCategory = (check: any): check is Category => {
         && typeof check.puzzleType === "string"
         && typeof check.scrambleLength === "number"
     );
+};
+
+export const isCategoryArray = (check: unknown): check is Category[] => {
+    return (Array.isArray(check) && isCategory(check[0]));
 };

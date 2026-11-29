@@ -17,7 +17,7 @@ export default function CategoryDropdown() {
         setTimeData({ type: "nextScramble" });
     };
 
-    const f = async () => {
+    const f = () => {
         const children: ReactNode[] = [];
 
         categories.forEach((category: Category) => {

@@ -15,7 +15,7 @@ export default function Infobox() {
     });
 
     useEffect(() => {
-        const f = async () => {
+        const f = () => {
             const allSolves = solveData.toSorted((a, b) => (a.date > b.date) ? -1 : 1);
             const solves = allSolves.filter(solve => solve.category == timeData.category);
             setAverages({

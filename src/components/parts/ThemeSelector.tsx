@@ -9,7 +9,7 @@ export function ThemeSelector() {
 
     const setNewTheme = (theme: string) => {
         setTheme(theme);
-        updateSetting("theme", theme);
+        void updateSetting("theme", theme);
     };
 
     return (

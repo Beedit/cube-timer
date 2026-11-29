@@ -5,7 +5,7 @@ import { useContext, useRef, useState } from "react";
 import { CategoryData, SetCategoryData } from "../../utils/data";
 import { newCategory } from "../../utils/api";
 import { Status } from "../../utils/enums/Status";
-import type { Category } from "../../utils/interfaces/Category";
+import { error } from "@tauri-apps/plugin-log";
 
 export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateReturn }) => {
     const categories = useContext(CategoryData);
@@ -33,11 +33,11 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
 
         // Convert FormData to plain object
         formData.forEach((value, key) => {
-            fdata[key] = value.toString();
+            fdata[key] = JSON.stringify(value);
         });
-        const comp = data.competitions.find(value => fdata["categoryType"] == value.name);
+        const comp = data.competitions.find(value => fdata.categoryType == value.name);
         if (comp) {
-            const res = await newCategory(fdata["categoryName"], comp?.scrambleType, comp?.scrambleLength);
+            const res = await newCategory(fdata.categoryName, comp?.scrambleType, comp?.scrambleLength);
 
             if (res.status == Status.Success) {
                 setPending(false);
@@ -46,15 +46,16 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
                 updateCategories({
                     type: "add",
                     data: {
-                        categoryName: fdata["categoryName"],
+                        categoryName: fdata.categoryName,
                         puzzleType: comp.scrambleType,
                         scrambleLength: comp.scrambleLength,
-                    } as Category,
+                    },
                 });
                 setProposedName("");
             } else {
                 setPending(false);
-                toast(`Unable to create new category due to ${res.result}`, { variant: "danger" });
+                toast("Unable to create new category", { variant: "danger" });
+                void error("Unable to create new category: " + String(res.result));
             }
         } else {
             setPending(false);
@@ -79,7 +80,12 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
                         <Modal.Heading><b>New Category</b></Modal.Heading>
                     </Modal.Header>
                     <Modal.Body>
-                        <Form className="grid grid-cols-4 gap-2" onSubmit={submit}>
+                        <Form
+                            className="grid grid-cols-4 gap-2"
+                            onSubmit={(e) => {
+                                void submit(e);
+                            }}
+                        >
                             <Select
                                 className="col-span-4"
                                 variant="secondary"

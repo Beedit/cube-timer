@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 export interface Solve {
     time: number
     date: number
@@ -22,6 +24,10 @@ export const isSolve = (check: any): check is Solve => {
         && typeof check.plusTwo === "number"
         && typeof check.note === "string"
     );
+};
+
+export const isSolveArray = (check: unknown): check is Solve[] => {
+    return (Array.isArray(check) && isSolve(check[0]));
 };
 
 export const getRealTime = (solve: Solve) => {

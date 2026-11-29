@@ -1,278 +1,334 @@
 import axios from "axios";
 import { getSetting } from "./config";
-import type { Result } from "./interfaces/Result";
 import { Status } from "./enums/Status";
-import type { Category } from "./interfaces/Category";
-import type { Solve } from "./interfaces/Solve";
 import data from "../data/data.json";
+import { isResponse } from "./interfaces/Response";
+import { type Result } from "./interfaces/Result";
+import { isVersion } from "./interfaces/VersionInfo";
 
-const submit = async (time: number, date: number, category: string, scramble: string) => {
-    return await axios.post(await getSetting("server") + "/solve", {
+const getServer = async () => {
+    const serverAddress = await getSetting("server");
+
+    if (typeof serverAddress === "string") {
+        return serverAddress;
+    } else {
+        return "";
+    }
+};
+
+const submit = async (time: number, date: number, category: string, scramble: string): Promise<Result> => {
+    return await axios.post(await getServer() + "/solve", {
         time: time,
         date: date,
         category: category,
         scramble: scramble,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-                result: response.data.result as number,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                    result: Number(response.data.result),
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const getSolveByID = async (id: string) => {
-    return await axios.get(await getSetting("server") + `/solve?id=${id}`).then((response) => {
-        if (response.data.success == true) {
-            return {
-                status: Status.Success,
-                result: response.data.result as Solve,
-            } as Result;
+const getSolveByID = async (id: string | number): Promise<Result> => {
+    return await axios.get(await getServer() + `/solve?id=${id}`).then((response) => {
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                    result: response.data.result,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const setPlusTwo = async (id: number, count: number) => {
-    return await axios.put(await getSetting("server") + "/solve/plusTwo", {
+const setPlusTwo = async (id: number, count: number): Promise<Result> => {
+    return await axios.put(await getServer() + "/solve/plusTwo", {
         id: id,
         plusTwo: count,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const setDnf = async (id: number, dnf: boolean) => {
-    return await axios.put(await getSetting("server") + "/solve/dnf", {
+const setDnf = async (id: number, dnf: boolean): Promise<Result> => {
+    return await axios.put(await getServer() + "/solve/dnf", {
         id: id,
         isDnf: dnf,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const setNote = async (id: number, note: string) => {
-    return await axios.put(await getSetting("server") + "/solve/note", {
+const setNote = async (id: number, note: string): Promise<Result> => {
+    return await axios.put(await getServer() + "/solve/note", {
         id: id,
         note: note,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const setScramble = async (id: number, scramble: string) => {
-    return await axios.put(await getSetting("server") + "/solve/scramble", {
+const setScramble = async (id: number, scramble: string): Promise<Result> => {
+    return await axios.put(await getServer() + "/solve/scramble", {
         id: id,
         scramble: scramble,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const deleteSolve = async (id: number) => {
-    return await axios.delete(await getSetting("server") + "/solve", {
+const deleteSolve = async (id: number): Promise<Result> => {
+    return await axios.delete(await getServer() + "/solve", {
         data: {
             id: id,
         },
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const deleteCategory = async (category: string) => {
-    return await axios.delete(await getSetting("server") + "/category", {
+const deleteCategory = async (category: string): Promise<Result> => {
+    return await axios.delete(await getServer() + "/category", {
         data: {
             category: category,
         },
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
+            throw new Error("Response from server did not match what was expected.");
+        }
+    }).catch((error: Error) => {
+        return {
+            status: Status.Fail,
+            result: error,
+        };
+    });
+};
+
+const getAllSolves = async (): Promise<Result> => {
+    return await axios.get(await getServer() + "/solve/all").then((response) => {
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                    result: response.data.result,
+                };
+            }
             return {
                 status: Status.Fail,
                 result: response.data.result,
-            } as Result;
+            };
+        } else {
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const getAllSolves = async () => {
-    return await axios.get(await getSetting("server") + "/solve/all").then((response) => {
-        if (response.status == 200) {
+const getAllCategories = async (): Promise<Result> => {
+    return await axios.get(await getServer() + "/category/all").then((response) => {
+        if (isResponse(response.data)) {
             return {
                 status: Status.Success,
-                result: response.data.result as Solve[],
-            } as Result;
+                result: response.data.result,
+            };
         }
         return {
             status: Status.Fail,
-            result: response.data.result,
-        } as Result;
-    }).catch((error) => {
+        };
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const getAllCategories = async () => {
-    return await axios.get(await getSetting("server") + "/category/all").then((response) => {
-        if (response.status == 200) {
+const checkCompatability = async (): Promise<Result> => {
+    return await axios.get(await getServer() + "/version").then((response) => {
+        if (
+            isResponse(response.data)
+            && response.data.success
+            && isVersion(response.data.result)
+            && response.data.result.name == data.apiName
+            && data.versions.includes(response.data.result.version,
+            )
+        ) {
             return {
                 status: Status.Success,
-                result: response.data.result as Category[],
-            } as Result;
+            };
         }
         return {
             status: Status.Fail,
-            result: response.data.result,
-        } as Result;
-    }).catch((error) => {
+        };
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 
-const checkCompatability = async () => {
-    return await axios.get(await getSetting("server") + "/version").then((response) => {
-        if (response.status == 200 && response.data.result.name == data.apiName && data.versions.includes(response.data.result.version)) {
-            return {
-                status: Status.Success,
-            } as Result;
-        }
-        return {
-            status: Status.Fail,
-        } as Result;
-    }).catch((error) => {
-        return {
-            status: Status.Fail,
-            result: error,
-        } as Result;
-    });
-};
-
-const newCategory = async (category: string, puzzle: string, scrambleLength: number) => {
-    return await axios.post(await getSetting("server") + "/category", {
+const newCategory = async (category: string, puzzle: string, scrambleLength: number): Promise<Result> => {
+    return await axios.post(await getServer() + "/category", {
         category,
         puzzle,
         scrambleLength,
     }).then((response) => {
-        if (response.data.success) {
-            return {
-                status: Status.Success,
-                result: response.data.result as number,
-            } as Result;
+        if (isResponse(response.data)) {
+            if (response.data.success) {
+                return {
+                    status: Status.Success,
+                    result: response.data.result,
+                };
+            } else {
+                return {
+                    status: Status.Fail,
+                    result: response.data.result,
+                };
+            }
         } else {
-            return {
-                status: Status.Fail,
-                result: response.data.result,
-            } as Result;
+            throw new Error("Response from server did not match what was expected.");
         }
-    }).catch((error) => {
+    }).catch((error: Error) => {
         return {
             status: Status.Fail,
             result: error,
-        } as Result;
+        };
     });
 };
 

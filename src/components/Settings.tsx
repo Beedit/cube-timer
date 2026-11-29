@@ -33,7 +33,7 @@ export default function Settings() {
     }
 
     function closeSettingsModal() {
-        updateSetting("server", server.current?.value ?? "https://localhost:5000");
+        void updateSetting("server", server.current?.value ?? "https://localhost:5000");
     }
 
     return (
@@ -41,8 +41,8 @@ export default function Settings() {
             <div className="grid grid-cols-1 gap-2 justify-items-center">
                 <CategoryDropdown />
                 <Button
-                    onClick={async () => {
-                        await openSettingsModal();
+                    onClick={() => {
+                        void openSettingsModal();
                         settingsModalState.setOpen(true);
                     }}
                     fullWidth
@@ -51,7 +51,7 @@ export default function Settings() {
                     <CogIcon text={true} />
                 </Button>
                 <Button
-                    onClick={async () => {
+                    onClick={() => {
                         aboutModalState.setOpen(true);
                     }}
                     fullWidth

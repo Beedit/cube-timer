@@ -9,7 +9,6 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
     ...nextVitals,
     ...nextTs,
-    stylistic.configs.recommended,
     {
         files: ["**/*.{js,mjs,cjs,ts,mts,cts,tsx,jsx}"],
         plugins: {
@@ -23,6 +22,7 @@ export default defineConfig([
             "@stylistic/line-comment-position": ["error", { position: "above" }],
             "@stylistic/no-mixed-operators": "error",
             "@stylistic/brace-style": ["warn", "1tbs"],
+            "@typescript-eslint/no-unsafe-type-assertion": "error",
 
             "@stylistic/quotes": ["warn", "double"],
             "@stylistic/array-bracket-spacing": ["warn", "never", { singleValue: false }],
@@ -31,13 +31,14 @@ export default defineConfig([
 
             "@stylistic/jsx-indent-props": "off",
         },
-        extends: ["js/recommended"],
+        extends: ["js/recommended", stylistic.configs.recommended, tseslint.configs.recommendedTypeChecked, tseslint.configs.stylisticTypeChecked],
         languageOptions: {
             globals: globals.node,
+            parserOptions: {
+                projectService: true,
+            },
         },
     },
-
-    tseslint.configs.recommended,
     globalIgnores(
         [
             ".next/**",

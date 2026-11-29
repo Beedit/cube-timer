@@ -14,19 +14,22 @@ import { checkCompatability } from "../utils/api";
 import { Status } from "../utils/enums/Status";
 import { toast } from "@heroui/react";
 import { Providers } from "./providers";
+import { error } from "@tauri-apps/plugin-log";
 
 export default function Page() {
     const { setTheme } = useTheme();
 
     useEffect(() => {
         const f = async () => {
-            setTheme(await getSetting("theme") as string);
+            const theme = await getSetting("theme");
+            if (typeof theme === "string") setTheme(theme);
             const compatible = await checkCompatability();
             if (compatible.status != Status.Success) {
                 toast("Incompatible server. Check that the address is correct in settings and that the server is running a compatible version. Some features may not work or behave in unexpected ways.", { variant: "danger" });
+                void error("Incompatible server: " + String(compatible.result));
             }
         };
-        f();
+        void f();
     }, [setTheme]);
 
     return (

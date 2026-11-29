@@ -6,3 +6,9 @@ export enum Status {
     Fail,
     NotFound,
 }
+
+export const checkStatus = (check: number) => {
+    return (
+        check in [0, 1, 2]
+    );
+};
