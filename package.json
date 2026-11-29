@@ -28,6 +28,7 @@
   },
   "scripts": {
     "dev": "cargo tauri dev",
+    "dev:android": "cargo tauri android dev",
     "build": "cargo tauri build",
     "nextdev": "next dev",
     "nextbuild": "next build",
