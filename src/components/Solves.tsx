@@ -5,7 +5,7 @@ import SolveTableRow from "./parts/SolveTableRow";
 import { SolveListData, TimeData } from "../utils/data";
 import { Table } from "@heroui/react";
 
-export default function Solves() {
+export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     const [children, setChildren] = useState<ReactNode[]>();
     const solveList = useContext(SolveListData);
     const currentTime = useContext(TimeData);
@@ -28,24 +28,30 @@ export default function Solves() {
         f();
     }, [currentTime.category, solveList]);
 
-    return (
-        <GlassBox>
-            <div className="grid grid-cols-1 gap-2 justify-items-center">
-                <Table>
-                    <Table.ScrollContainer>
-                        <Table.Content aria-label="Solves">
-                            <Table.Header>
-                                <Table.Column isRowHeader={true}>Number</Table.Column>
-                                <Table.Column>Time</Table.Column>
-                                <Table.Column></Table.Column>
-                            </Table.Header>
-                            <Table.Body>
-                                {children}
-                            </Table.Body>
-                        </Table.Content>
-                    </Table.ScrollContainer>
-                </Table>
-            </div>
-        </GlassBox>
+    const elements = (
+        <div className="grid grid-cols-1 gap-2 justify-items-center">
+            <Table>
+                <Table.ScrollContainer>
+                    <Table.Content aria-label="Solves">
+                        <Table.Header>
+                            <Table.Column isRowHeader={true}>Number</Table.Column>
+                            <Table.Column>Time</Table.Column>
+                            <Table.Column></Table.Column>
+                        </Table.Header>
+                        <Table.Body>
+                            {children}
+                        </Table.Body>
+                    </Table.Content>
+                </Table.ScrollContainer>
+            </Table>
+        </div>
     );
+
+    return (hideGlass)
+        ? (elements)
+        : (
+            <GlassBox>
+                {elements}
+            </GlassBox>
+        );
 }

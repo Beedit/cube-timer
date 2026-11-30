@@ -8,7 +8,7 @@ import { SettingsModal } from "./menus/SettingsModal";
 import { AboutModal } from "./menus/AboutModal";
 import { BarsIcon, CogIcon } from "./icons/icons";
 
-export default function Settings() {
+export default function Settings({ hideGlass }: { hideGlass?: boolean }) {
     const settingsModalState = useOverlayState({
         onOpenChange: (isOpen) => {
             if (!isOpen) {
@@ -35,8 +35,8 @@ export default function Settings() {
         void updateSetting("server", serverContent ?? "https://localhost:5000");
     }
 
-    return (
-        <GlassBox>
+    const elements = (
+        <>
             <div className="grid grid-cols-1 gap-2 justify-items-center">
                 <CategoryDropdown />
                 <Button
@@ -61,6 +61,14 @@ export default function Settings() {
             </div>
             <SettingsModal modalState={settingsModalState} serverContent={serverContent} setServerContent={setServerContent} />
             <AboutModal modalState={aboutModalState} />
-        </GlassBox>
+        </>
     );
+
+    return (hideGlass)
+        ? (elements)
+        : (
+            <GlassBox>
+                {elements}
+            </GlassBox>
+        );
 }

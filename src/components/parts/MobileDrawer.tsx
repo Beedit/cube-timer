@@ -17,7 +17,7 @@ const MobileDrawer = () => {
                         </Drawer.Header>
                         <Drawer.Body>
                             <div className="p-3">
-                                <Settings />
+                                <Settings hideGlass={true} />
                             </div>
                         </Drawer.Body>
                         <Drawer.Footer />
