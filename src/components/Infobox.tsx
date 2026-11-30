@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import { formatTimer, getAoX, SolveListData, TimeData } from "../utils/data";
 
 export default function Infobox() {

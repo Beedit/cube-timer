@@ -1,6 +1,6 @@
 "use client";
 import { useContext, useEffect } from "react";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import { SetTimeData, TimeData } from "../utils/data";
 import { getSetting } from "../utils/config";
 import { isCategory } from "../utils/interfaces/Category";

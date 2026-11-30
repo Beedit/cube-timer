@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import { getSolveByID, submit } from "../utils/api";
 import { formatTimer, SetSolveListData, SetTimeData, TimeData } from "../utils/data";
 import { Status } from "../utils/enums/Status";

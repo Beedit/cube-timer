@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import { getSetting, updateSetting } from "../utils/config";
 import CategoryDropdown from "./parts/CategoryDropdown";
 import { Button, useOverlayState } from "@heroui/react";

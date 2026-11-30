@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { TimeData } from "../utils/data";
 import cstimer from "cstimer_module";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import Image from "next/image";
 
 export default function Preview() {

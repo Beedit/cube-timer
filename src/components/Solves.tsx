@@ -1,6 +1,6 @@
 "use client";
 import { useContext, useEffect, useState, type ReactNode } from "react";
-import GlassBox from "./GlassBox";
+import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
 import { SolveListData, TimeData } from "../utils/data";
 import { Table } from "@heroui/react";
