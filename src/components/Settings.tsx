@@ -8,7 +8,7 @@ import { SettingsModal } from "./menus/SettingsModal";
 import { AboutModal } from "./menus/AboutModal";
 import { BarsIcon, CogIcon } from "./icons/icons";
 
-export default function Settings({ hideGlass }: { hideGlass?: boolean }) {
+export default function Settings({ mobile }: { mobile?: boolean }) {
     const settingsModalState = useOverlayState({
         onOpenChange: (isOpen) => {
             if (!isOpen) {
@@ -40,7 +40,7 @@ export default function Settings({ hideGlass }: { hideGlass?: boolean }) {
             <div className="grid grid-cols-1 gap-2 justify-items-center">
                 <CategoryDropdown />
                 <Button
-                    onClick={() => {
+                    onPress={() => {
                         void openSettingsModal();
                         settingsModalState.setOpen(true);
                     }}
@@ -50,7 +50,7 @@ export default function Settings({ hideGlass }: { hideGlass?: boolean }) {
                     <CogIcon text={true} />
                 </Button>
                 <Button
-                    onClick={() => {
+                    onPress={() => {
                         aboutModalState.setOpen(true);
                     }}
                     fullWidth
@@ -64,7 +64,7 @@ export default function Settings({ hideGlass }: { hideGlass?: boolean }) {
         </>
     );
 
-    return (hideGlass)
+    return (mobile)
         ? (elements)
         : (
             <GlassBox>

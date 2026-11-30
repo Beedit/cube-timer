@@ -1,10 +1,11 @@
 import { Drawer, Button } from "@heroui/react";
 import Settings from "../Settings";
+import { MobileSolveButton } from "./MobileSolveButton";
 
 const MobileDrawer = () => {
     return (
         <Drawer>
-            <Button>Menu</Button>
+            <Button fullWidth>Menu</Button>
             <Drawer.Backdrop>
                 <Drawer.Content>
                     <Drawer.Dialog>
@@ -17,8 +18,9 @@ const MobileDrawer = () => {
                         </Drawer.Header>
                         <Drawer.Body>
                             <div className="p-3">
-                                <Settings hideGlass={true} />
+                                <Settings mobile={true} />
                             </div>
+                            <MobileSolveButton />
                         </Drawer.Body>
                         <Drawer.Footer />
                     </Drawer.Dialog>

@@ -7,7 +7,7 @@ import { deleteCategory } from "../../utils/api";
 
 const CategoryRow = ({ category }: { category: Category }) => {
     const updateCategory = useContext(SetCategoryData);
-    const onClick = (category: Category) => {
+    const onPress = (category: Category) => {
         void deleteCategory(category.categoryName);
         updateCategory({
             type: "remove",
@@ -21,7 +21,7 @@ const CategoryRow = ({ category }: { category: Category }) => {
             <Table.Cell>{category.puzzleType}</Table.Cell>
             <Table.Cell>{category.scrambleLength}</Table.Cell>
             <Table.Cell>
-                <Button variant="danger-soft" onClick={() => onClick(category)}>
+                <Button variant="danger-soft" onPress={() => onPress(category)}>
                     <BinIcon />
                 </Button>
             </Table.Cell>

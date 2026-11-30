@@ -35,12 +35,12 @@ export default function Page() {
 
     return (
         <Providers>
-            <div className="grid gap-4 w-screen h-screen p-7.5 grid-cols-5 grid-rows-10 md:grid-cols-9 md:grid-rows-9">
+            <div className="grid gap-4 w-screen h-screen p-4 grid-cols-5 grid-rows-10 md:grid-cols-9 md:grid-rows-9">
                 <div className="col-span-5 col-start-1 md:col-start-4 md:col-span-3"><Scramble /></div>
                 <div className="col-span-5 col-start-1 row-span-3 row-start-3 md:col-start-4 md:col-span-3"><Timer /></div>
                 <div className="col-span-5 col-start-1 row-start-6 md:col-start-4 md:col-span-3"><Infobox /></div>
                 <div className="col-span-5 col-start-1 row-span-2 row-start-8 md:col-start-4 md:col-span-3"><Preview /></div>
-                <div className="hidden col-span-2 col-start-8 row-span-3 row-start-7 md:block"><Settings /></div>
+                <div className="hidden col-span-2 col-start-8 row-span-5 row-start-5 md:block"><Settings /></div>
                 <div className="hidden col-span-2 col-start-1 row-start-1 row-span-9 md:block"><Solves /></div>
                 <div className="col-start-5 row-start-10 md:hidden"><MobileDrawer /></div>
                 <div className="col-start-1 row-start-10 md:hidden"><MobileDrawer /></div>
