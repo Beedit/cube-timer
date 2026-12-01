@@ -1,10 +1,14 @@
 import { Drawer, Button } from "@heroui/react";
 import { SettingsBoxButtons } from "./buttons/SettingsBoxButtons";
+import { BarsIcon } from "./icons/icons";
 
 const MobileDrawer = () => {
     return (
         <Drawer>
-            <Button fullWidth>Menu</Button>
+            <Button>
+                Menu
+                <BarsIcon />
+            </Button>
             <Drawer.Backdrop>
                 <Drawer.Content>
                     <Drawer.Dialog>
