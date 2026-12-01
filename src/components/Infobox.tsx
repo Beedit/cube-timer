@@ -29,14 +29,18 @@ export default function Infobox() {
 
     return (
         <GlassBox>
-            <div className="grid grid-colums-1 w-full h-full gap-3 text-[3vh] font-bold transition">
-                <div className="flex justify-center w-full h-full gap-3">
-                    <div>Ao5:</div>
-                    <div>{(typeof averages.ao5 == "number") ? formatTimer(averages.ao5) : averages.ao12}</div>
+            <div className="grid grid-colums-2 w-full h-full gap-3 text-[3vw] md:text-[3vh] font-bold transition text-center">
+                <div className="grid justify-center w-full h-full gap-3 col-start-1 content-center-safe">
+                    <div>
+                        Ao5:
+                        {" " + String((typeof averages.ao5 == "number") ? formatTimer(averages.ao5) : averages.ao12)}
+                    </div>
                 </div>
-                <div className="flex justify-center w-full h-full gap-3">
-                    <div>Ao12:</div>
-                    <div>{(typeof averages.ao12 == "number") ? formatTimer(averages.ao12) : averages.ao12}</div>
+                <div className="grid justify-center w-full h-full gap-3 col-start-2 content-center-safe">
+                    <div>
+                        Ao12:
+                        {" " + String((typeof averages.ao12 == "number") ? formatTimer(averages.ao12) : averages.ao12)}
+                    </div>
                 </div>
             </div>
         </GlassBox>
