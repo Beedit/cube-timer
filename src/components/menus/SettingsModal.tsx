@@ -1,6 +1,6 @@
 import { Input, Label, Modal, type UseOverlayStateReturn } from "@heroui/react";
 import { CogIcon } from "../icons/icons";
-import DefaultCategoryDropdown from "../parts/DefaultCategoryDropdown";
+import DefaultCategoryDropdown from "../parts/buttons/DefaultCategoryDropdown";
 import { ThemeSelector } from "../parts/ThemeSelector";
 import type { Dispatch, SetStateAction } from "react";
 

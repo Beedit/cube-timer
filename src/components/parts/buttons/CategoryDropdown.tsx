@@ -1,10 +1,10 @@
 "use client";
 import { Button, Dropdown, Header, Label, useOverlayState } from "@heroui/react";
 import { useContext, useState, type ReactNode } from "react";
-import type { Category } from "../../utils/interfaces/Category";
-import { ManageCategoriesModal } from "../menus/ManageCategoriesModal";
-import { ArrowIcon } from "../icons/icons";
-import { CategoryData, SetTimeData } from "../../utils/data";
+import { CategoryData, SetTimeData } from "../../../utils/data";
+import type { Category } from "../../../utils/interfaces/Category";
+import { ArrowIcon } from "../../icons/icons";
+import { ManageCategoriesModal } from "../../menus/ManageCategoriesModal";
 
 export default function CategoryDropdown() {
     const modalState = useOverlayState();

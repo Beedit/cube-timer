@@ -1,5 +1,5 @@
 import { Drawer, Button } from "@heroui/react";
-import { SettingsBoxButtons } from "./SettingsBoxButtons";
+import { SettingsBoxButtons } from "./buttons/SettingsBoxButtons";
 
 const MobileDrawer = () => {
     return (

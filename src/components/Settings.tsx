@@ -1,6 +1,6 @@
 "use client";
 import GlassBox from "./parts/GlassBox";
-import { SettingsBoxButtons } from "./parts/SettingsBoxButtons";
+import { SettingsBoxButtons } from "./parts/buttons/SettingsBoxButtons";
 
 export default function Settings() {
     return (
