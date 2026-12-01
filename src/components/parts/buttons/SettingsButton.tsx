@@ -1,5 +1,5 @@
 import { Button, useOverlayState } from "@heroui/react";
-import { CogIcon } from "../../icons/icons";
+import { CogIcon } from "../icons/icons";
 import { useState } from "react";
 import { getSetting, updateSetting } from "../../../utils/config";
 import { SettingsModal } from "../../menus/SettingsModal";

@@ -1,6 +1,6 @@
 import { Button, Table } from "@heroui/react";
 import type { Category } from "../../utils/interfaces/Category";
-import { BinIcon } from "../icons/icons";
+import { BinIcon } from "./icons/icons";
 import { useContext } from "react";
 import { SetCategoryData } from "../../utils/data";
 import { deleteCategory } from "../../utils/api";

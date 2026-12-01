@@ -1,6 +1,6 @@
 import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, ToggleButton } from "@heroui/react";
 import { type Solve } from "../../utils/interfaces/Solve";
-import { ThreeCubeIcon } from "../icons/icons";
+import { ThreeCubeIcon } from "../parts/icons/icons";
 import { formatTimer, getFormattedTime, SetSolveListData } from "../../utils/data";
 import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";

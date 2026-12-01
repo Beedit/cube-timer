@@ -2,7 +2,7 @@
 import { Button, Table, useOverlayState } from "@heroui/react";
 import { SolveMenu } from "../menus/SolveMenu";
 import { type Solve } from "../../utils/interfaces/Solve";
-import { EditIcon } from "../icons/icons";
+import { EditIcon } from "./icons/icons";
 import { getFormattedTime } from "../../utils/data";
 
 export default function SolveTableRow({ solve, number }: { solve: Solve, number: number }) {

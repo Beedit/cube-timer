@@ -1,5 +1,5 @@
 import { Button, useOverlayState } from "@heroui/react";
-import { BarsIcon } from "../../icons/icons";
+import { BarsIcon } from "../icons/icons";
 import { AboutModal } from "../../menus/AboutModal";
 
 export const AboutButton = () => {

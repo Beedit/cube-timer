@@ -1,5 +1,5 @@
 import { Button, Description, FieldError, Form, Input, Label, ListBox, Modal, Select, Spinner, TextField, toast, type Key, type UseOverlayStateReturn } from "@heroui/react";
-import { CogIcon } from "../icons/icons";
+import { CogIcon } from "../parts/icons/icons";
 import data from "../../data/data.json";
 import { useContext, useState } from "react";
 import { CategoryData, SetCategoryData } from "../../utils/data";

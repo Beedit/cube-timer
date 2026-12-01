@@ -3,7 +3,7 @@ import { Button, Dropdown, Header, Label, useOverlayState } from "@heroui/react"
 import { useContext, useState, type ReactNode } from "react";
 import { CategoryData, SetTimeData } from "../../../utils/data";
 import type { Category } from "../../../utils/interfaces/Category";
-import { ArrowIcon } from "../../icons/icons";
+import { ArrowIcon } from "../icons/icons";
 import { ManageCategoriesModal } from "../../menus/ManageCategoriesModal";
 
 export default function CategoryDropdown() {

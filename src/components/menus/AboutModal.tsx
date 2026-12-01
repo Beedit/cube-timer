@@ -1,5 +1,5 @@
 import { type UseOverlayStateReturn, Modal } from "@heroui/react";
-import { HeartIcon, OtterIcon } from "../icons/icons";
+import { HeartIcon, OtterIcon } from "../parts/icons/icons";
 import Link from "../parts/Link";
 
 export const AboutModal = ({ modalState }: { modalState: UseOverlayStateReturn }) => {

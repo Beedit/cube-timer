@@ -1,5 +1,5 @@
 import { Button, Modal, useOverlayState, type UseOverlayStateReturn } from "@heroui/react";
-import { CogIcon } from "../icons/icons";
+import { CogIcon } from "../parts/icons/icons";
 import CategoryTable from "../parts/CategoryTable";
 import { AddCategoryModal } from "./AddCategoryModal";
 
