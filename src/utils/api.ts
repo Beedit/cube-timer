@@ -291,10 +291,11 @@ const checkCompatability = async (): Promise<Result> => {
             return {
                 status: Status.Success,
             };
+        } else {
+            return {
+                status: Status.Fail,
+            };
         }
-        return {
-            status: Status.Fail,
-        };
     }).catch((error: Error) => {
         return {
             status: Status.Fail,
