@@ -90,7 +90,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                                 });
                                 void setDnf(solve.id, isSelected);
                             }}
-                            className="w-full"
+                            fullWidth
                         >
                             Set DNF
                         </ToggleButton>
