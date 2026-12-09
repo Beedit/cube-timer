@@ -12,6 +12,12 @@ const nextConfig = {
         unoptimized: true,
     },
     assetPrefix: isProd ? undefined : `http://${internalHost}:3000`,
+
+    agentRules: false,
+
+    experimental: {
+        agentUpgrade: false,
+    },
 };
 
 export default nextConfig;
