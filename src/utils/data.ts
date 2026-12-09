@@ -8,6 +8,7 @@ import { Status } from "../utils/enums/Status";
 import { createContext, type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
 import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
+import confetti from "@hiseb/confetti";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
     switch (action.type) {
@@ -59,6 +60,10 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
     switch (action.type) {
         case "add": {
             if (isSolve(action.data)) {
+                // Check if it is the fastest solve
+                if (Math.min(action.data.time, ...currentState.map(value => value.time)) == action.data.time) {
+                    confetti({ size: 3, velocity: 500, fade: true, count: 500 });
+                }
                 return [...currentState, action.data];
             }
             return currentState;
