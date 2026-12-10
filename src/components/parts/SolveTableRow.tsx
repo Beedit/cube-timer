@@ -10,7 +10,7 @@ export default function SolveTableRow({ solve, number }: { solve: Solve, number:
     return (
         <Table.Row>
             <Table.Cell>{number}</Table.Cell>
-            <Table.Cell>{getFormattedTime(solve)}</Table.Cell>
+            <Table.Cell className={solve.dnf ? "line-through" : ""}>{getFormattedTime(solve)}</Table.Cell>
             <Table.Cell>
                 <Button onPress={() => {
                     modalState.setOpen(true);

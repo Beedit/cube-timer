@@ -88,6 +88,9 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
  * @returns Time formatted in MM:SS:MsMs
  */
 const formatTimer = (time: number) => {
+    if (Number.isNaN(time)) {
+        return "DNF";
+    }
     const minutes = Math.floor(time / 60000);
     const seconds = Math.floor((time % 60000) / 1000);
     const milliseconds = (time % 60000) % 1000;
@@ -100,20 +103,29 @@ const formatTimer = (time: number) => {
 };
 
 const getAoX = (times: Solve[], removeFromEachEnd: number) => {
-    times.sort((a, b) => (a.time > b.time) ? 1 : -1);
+    times.sort((a, b) => {
+        const aTime = (a.dnf) ? Infinity : a.time;
+        const bTime = (b.dnf) ? Infinity : b.time;
+
+        return (aTime > bTime) ? 1 : -1;
+    });
     times = times.slice(removeFromEachEnd).slice(0, -removeFromEachEnd);
 
     return getMean(times);
 };
 
 const getMean = (times: Solve[]) => {
+    let dnf = false;
     let c = 0;
 
     times.forEach((time) => {
+        if (time.dnf) {
+            dnf = true;
+        }
         c += getRealTime(time);
     });
 
-    return c / times.length;
+    return (!dnf) ? c / times.length : NaN;
 };
 
 const getFormattedTime = (solve: Solve) => {
