@@ -43,7 +43,7 @@ export default function CategoryDropdown() {
             >
                 <Button fullWidth>
                     Categories
-                    <ArrowIcon />
+                    <ArrowIcon isText />
                 </Button>
                 <Dropdown.Popover>
                     <Dropdown.Menu>

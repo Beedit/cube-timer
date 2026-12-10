@@ -40,7 +40,7 @@ export const SettingsButton = () => {
                 fullWidth
             >
                 Settings
-                <CogIcon text={true} />
+                <CogIcon isText />
             </Button>
             <SettingsModal modalState={settingsModalState} serverContent={serverContent} setServerContent={setServerContent} />
         </>

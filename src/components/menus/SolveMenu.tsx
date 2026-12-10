@@ -1,6 +1,6 @@
 import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, ToggleButton } from "@heroui/react";
 import { type Solve } from "../../utils/interfaces/Solve";
-import { ThreeCubeIcon } from "../parts/icons/icons";
+import { BinIcon, NoIcon, ThreeCubeIcon } from "../parts/icons/icons";
 import { formatTimer, getFormattedTime, SetSolveListData } from "../../utils/data";
 import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";
@@ -92,6 +92,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                             }}
                             fullWidth
                         >
+                            <NoIcon />
                             Set DNF
                         </ToggleButton>
                         <Button
@@ -106,6 +107,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                                 modalState.close();
                             }}
                         >
+                            <BinIcon />
                             Delete
                         </Button>
                         <TextArea defaultValue={solve.note} className="col-span-full" variant="secondary" onChange={e => setNoteText(e.target.value)} />

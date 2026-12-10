@@ -3,7 +3,8 @@ import { useContext, useEffect, useState, type ReactNode } from "react";
 import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
 import { SolveListData, TimeData } from "../utils/data";
-import { Table } from "@heroui/react";
+import { EmptyState, Table } from "@heroui/react";
+import { ThreeCubeIcon } from "./parts/icons/icons";
 
 export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     const [children, setChildren] = useState<ReactNode[]>();
@@ -29,7 +30,7 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     }, [currentTime.category, solveList]);
 
     const elements = (
-        <div className="grid grid-cols-1 gap-2 justify-items-center">
+        <div className="grid grid-cols-1 gap-2 justify-items-center h-min-[0.5vh]">
             <Table>
                 <Table.ScrollContainer>
                     <Table.Content aria-label="Solves">
@@ -38,7 +39,13 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
                             <Table.Column>Time</Table.Column>
                             <Table.Column></Table.Column>
                         </Table.Header>
-                        <Table.Body>
+                        <Table.Body renderEmptyState={() => (
+                            <EmptyState className="flex h-full w-full flex-col items-center justify-center gap-4 text-center">
+                                <ThreeCubeIcon size="3x" />
+                                <span className="text-sm text-muted">No solves found</span>
+                            </EmptyState>
+                        )}
+                        >
                             {children}
                         </Table.Body>
                     </Table.Content>

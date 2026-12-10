@@ -15,7 +15,7 @@ export const AboutModal = ({ modalState }: { modalState: UseOverlayStateReturn }
                     <Modal.CloseTrigger />
                     <Modal.Header>
                         <Modal.Icon>
-                            <OtterIcon />
+                            <OtterIcon size="2x" />
                         </Modal.Icon>
                         <Modal.Heading><b>About</b></Modal.Heading>
                     </Modal.Header>

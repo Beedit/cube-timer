@@ -1,5 +1,7 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart, faCogs, faArrowUpRightFromSquare, faOtter, faTableCells, faAngleRight, faBars, faTrashCan, faPencil } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon, type AnimationProps } from "@fortawesome/react-fontawesome";
+import { faHeart, faCogs, faArrowUpRightFromSquare, faOtter, faTableCells, faAngleRight, faBars, faTrashCan, faPencil, faBan } from "@fortawesome/free-solid-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import type { IconProps } from "../../../utils/interfaces/IconProps";
 
 const iconClasses = "px-1";
 const iconStyle = {
@@ -10,40 +12,56 @@ const iconStyle = {
     "--fa-secondary-opacity": "1",
 };
 
-const HeartIcon = () => {
-    return <FontAwesomeIcon icon={faHeart} className={iconClasses} style={iconStyle} />;
+const Icon = ({ icon, props, animation }: { icon: IconDefinition, props: IconProps, animation?: AnimationProps }) => {
+    return (
+        <FontAwesomeIcon
+            icon={icon}
+            className={iconClasses}
+            style={(props.isText) ? {} : iconStyle}
+            size={props.size}
+            {...(props.disableAnimation ? {} : animation)}
+            {...props}
+        />
+    );
 };
 
-const CogIcon = ({ text }: { text?: boolean }) => {
-    return <FontAwesomeIcon icon={faCogs} className={iconClasses} style={(text) ? {} : iconStyle} />;
+const HeartIcon = (props: IconProps) => {
+    return <Icon icon={faHeart} props={props ?? {}} />;
 };
 
-const LinkIcon = () => {
-    return <FontAwesomeIcon icon={faArrowUpRightFromSquare} className={iconClasses} style={iconStyle} />;
+const CogIcon = (props: IconProps) => {
+    return <Icon icon={faCogs} props={{ ...props }} />;
 };
 
-const OtterIcon = () => {
-    return <FontAwesomeIcon icon={faOtter} bounce widthAuto style={iconStyle} size="2xl" />;
+const LinkIcon = (props: IconProps) => {
+    return <Icon icon={faArrowUpRightFromSquare} props={props} />;
 };
 
-const ThreeCubeIcon = () => {
-    return <FontAwesomeIcon icon={faTableCells} spinSnap4 widthAuto style={iconStyle} />;
+const OtterIcon = (props: IconProps) => {
+    return <Icon icon={faOtter} props={props} animation={{ bounce: true }} />;
 };
 
-const ArrowIcon = () => {
-    return <FontAwesomeIcon icon={faAngleRight} widthAuto />;
+const ThreeCubeIcon = (props: IconProps) => {
+    return <Icon icon={faTableCells} props={props} animation={{ spinSnap4: true }} />;
 };
 
-const BarsIcon = () => {
-    return <FontAwesomeIcon icon={faBars} widthAuto />;
+const ArrowIcon = (props: IconProps) => {
+    return <Icon icon={faAngleRight} props={{ ...props, isText: true }} />;
 };
 
-const BinIcon = () => {
-    return <FontAwesomeIcon icon={faTrashCan} widthAuto />;
+const BarsIcon = (props: IconProps) => {
+    return <Icon icon={faBars} props={{ ...props, isText: true }} />;
 };
 
-const EditIcon = () => {
-    return <FontAwesomeIcon icon={faPencil} widthAuto />;
+const BinIcon = (props: IconProps) => {
+    return <Icon icon={faTrashCan} props={{ ...props, isText: true }} />;
 };
 
-export { HeartIcon, CogIcon, LinkIcon, OtterIcon, ThreeCubeIcon, ArrowIcon, BarsIcon, BinIcon, EditIcon };
+const EditIcon = (props: IconProps) => {
+    return <Icon icon={faPencil} props={{ ...props, isText: true }} />;
+};
+
+const NoIcon = (props: IconProps) => {
+    return <Icon icon={faBan} props={{ ...props, isText: true }} />;
+};
+export { HeartIcon, CogIcon, LinkIcon, OtterIcon, ThreeCubeIcon, ArrowIcon, BarsIcon, BinIcon, EditIcon, NoIcon };

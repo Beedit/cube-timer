@@ -12,9 +12,10 @@ export default function SolveTableRow({ solve, number }: { solve: Solve, number:
             <Table.Cell>{number}</Table.Cell>
             <Table.Cell className={solve.dnf ? "line-through" : ""}>{getFormattedTime(solve)}</Table.Cell>
             <Table.Cell>
-                <Button onPress={() => {
-                    modalState.setOpen(true);
-                }}
+                <Button
+                    onPress={() => {
+                        modalState.setOpen(true);
+                    }}
                 >
                     <EditIcon />
                 </Button>
