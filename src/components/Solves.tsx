@@ -3,7 +3,7 @@ import { useContext, useEffect, useState, type ReactNode } from "react";
 import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
 import { formatTimer, getAoX, getPreviousXSolves, SolveListData, TimeData } from "../utils/data";
-import { EmptyState, Table } from "@heroui/react";
+import { Button, EmptyState, Surface, Table } from "@heroui/react";
 import { ThreeCubeIcon } from "./parts/icons/icons";
 
 export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
@@ -32,7 +32,27 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     }, [currentTime.category, solveList]);
 
     const elements = (
-        <div className="grid grid-cols-1 gap-2 justify-items-center h-min-[0.5vh]">
+        <div className="grid grid-cols-1 gap-2 justify-items-center">
+            <Surface className="gap-3 rounded-3xl p-6 w-full" variant="tertiary">
+                <div className="grid grid-cols-2 gap-3">
+                    <div className="flex flex-col content-center">
+                        <h3 className="text-base justify-center font-semibold text-foreground">Best Solve</h3>
+                        <p className="text-sm text-muted justify-center ">
+                            <Button fullWidth>
+                                Example
+                            </Button>
+                        </p>
+                    </div>
+                    <div className="flex flex-col content-center">
+                        <h3 className="text-base font-semibold text-foreground">Best Ao5</h3>
+                        <p className="text-sm text-muted">
+                            <Button fullWidth>
+                                Example
+                            </Button>
+                        </p>
+                    </div>
+                </div>
+            </Surface>
             <Table>
                 <Table.ScrollContainer>
                     <Table.Content aria-label="Solves">
