@@ -60,8 +60,9 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
     switch (action.type) {
         case "add": {
             if (isSolve(action.data)) {
+                const c = action.data.category;
                 // Check if it is the fastest solve
-                if (Math.min(action.data.time, ...currentState.map(value => value.time)) == action.data.time) {
+                if (Math.min(action.data.time, ...currentState.filter(solve => solve.category == c).map(value => value.time)) == action.data.time) {
                     confetti({ size: 3, velocity: 500, fade: true, count: 500 });
                 }
                 return [...currentState, action.data];
@@ -93,7 +94,7 @@ const formatTimer = (time: number) => {
     }
     const minutes = Math.floor(time / 60000);
     const seconds = Math.floor((time % 60000) / 1000);
-    const milliseconds = (time % 60000) % 1000;
+    const milliseconds = Math.floor(time % 60000) % 1000;
 
     const formattedMins = minutes.toString().padStart(2, "0");
     const formattedSecs = seconds.toString().padStart(2, "0");
@@ -102,6 +103,12 @@ const formatTimer = (time: number) => {
     return `${(formattedMins == "00") ? "" : `${formattedMins}:`}${formattedSecs}.${formattedMs}`;
 };
 
+/**
+ * Gets the avereage time
+ * @param times The list of solves
+ * @param removeFromEachEnd The number of solves to remove from each end
+ * @returns The average
+ */
 const getAoX = (times: Solve[], removeFromEachEnd: number) => {
     times.sort((a, b) => {
         const aTime = (a.dnf) ? Infinity : a.time;
@@ -130,6 +137,20 @@ const getMean = (times: Solve[]) => {
 
 const getFormattedTime = (solve: Solve) => {
     return formatTimer(getRealTime(solve)) + ((solve.plusTwo > 0) ? "+" : "");
+};
+
+/**
+ * Gets the previous X amount of solves
+ * @param amount The amount of solves to get
+ * @param solve The solve to use as the index
+ * @param solveList The list of solves to search through
+ * @returns The previous X amount of solves
+ */
+const getPreviousXSolves = (amount: number, solve: Solve, solveList: Solve[]) => {
+    // Get a list of solves in the same category.
+    const onlySameCat: Solve[] = solveList.sort((a, b) => (a.date > b.date) ? 1 : -1).filter(s => s.category == solve.category);
+
+    return onlySameCat.slice(onlySameCat.indexOf(solve) - (amount - 1), onlySameCat.indexOf(solve) + 1);
 };
 
 export const timeInitialState: Time = {
@@ -161,4 +182,4 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, formatTimer, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime };
+export { updateTimeData, formatTimer, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves };

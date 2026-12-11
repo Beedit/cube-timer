@@ -5,12 +5,13 @@ import { type Solve } from "../../utils/interfaces/Solve";
 import { EditIcon } from "./icons/icons";
 import { getFormattedTime } from "../../utils/data";
 
-export default function SolveTableRow({ solve, number }: { solve: Solve, number: number }) {
+export default function SolveTableRow({ solve, number, ao5 }: { solve: Solve, number: number, ao5: string }) {
     const modalState = useOverlayState();
     return (
         <Table.Row>
             <Table.Cell>{number}</Table.Cell>
             <Table.Cell className={solve.dnf ? "line-through" : ""}>{getFormattedTime(solve)}</Table.Cell>
+            <Table.Cell>{ao5}</Table.Cell>
             <Table.Cell>
                 <Button
                     onPress={() => {
