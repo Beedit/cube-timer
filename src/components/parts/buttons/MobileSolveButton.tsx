@@ -13,7 +13,7 @@ export const MobileSolveButton = () => {
                 }}
             >
                 Solves
-                <ThreeCubeIcon disableAnimation />
+                <ThreeCubeIcon disableAnimation isText />
             </Button>
             <MobileSolveModal modalState={modalState} />
         </>
