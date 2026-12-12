@@ -21,7 +21,7 @@ const CategoryRow = ({ category }: { category: Category }) => {
             <Table.Cell>{category.puzzleType}</Table.Cell>
             <Table.Cell>{category.scrambleLength}</Table.Cell>
             <Table.Cell>
-                <Button variant="danger-soft" onPress={() => onPress(category)}>
+                <Button variant="danger" onPress={() => onPress(category)}>
                     <BinIcon />
                 </Button>
             </Table.Cell>
