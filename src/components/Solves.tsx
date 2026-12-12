@@ -41,6 +41,8 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
 
             if (best.status == Status.Success && isSolve(best.result)) {
                 setBestSolve(<BestSolveButton solve={best.result} />);
+            } else {
+                setBestSolve(<BestSolveButton />);
             }
         };
 

@@ -5,6 +5,7 @@ import data from "../data/data.json";
 import { isResponse } from "./interfaces/Response";
 import { type Result } from "./interfaces/Result";
 import { isVersion } from "./interfaces/VersionInfo";
+import * as he from "he";
 
 const getServer = async () => {
     const serverAddress = await getSetting("server");
@@ -21,7 +22,7 @@ const submit = async (time: number, date: number, category: string, scramble: st
         time: time,
         date: date,
         category: category,
-        scramble: scramble,
+        scramble: he.decode(scramble),
     }).then((response) => {
         if (isResponse(response.data)) {
             if (response.data.success) {
@@ -128,7 +129,7 @@ const setDnf = async (id: number, dnf: boolean): Promise<Result> => {
 const setNote = async (id: number, note: string): Promise<Result> => {
     return await axios.put(await getServer() + "/solve/note", {
         id: id,
-        note: note,
+        note: he.decode(note),
     }).then((response) => {
         if (isResponse(response.data)) {
             if (response.data.success) {
@@ -155,7 +156,7 @@ const setNote = async (id: number, note: string): Promise<Result> => {
 const setScramble = async (id: number, scramble: string): Promise<Result> => {
     return await axios.put(await getServer() + "/solve/scramble", {
         id: id,
-        scramble: scramble,
+        scramble: he.decode(scramble),
     }).then((response) => {
         if (isResponse(response.data)) {
             if (response.data.success) {
