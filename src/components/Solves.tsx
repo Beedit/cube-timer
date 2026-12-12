@@ -2,9 +2,9 @@
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
-import { getFormattedTimeFromMS, getAoX, getBestSolve, getPreviousXSolves, SolveListData, TimeData } from "../utils/data";
+import { getFormattedTimeFromMS, getAoX, getBestSolve, getPreviousXSolves, SolveListData, TimeData, getBestAo5 } from "../utils/data";
 import { Button, EmptyState, Surface, Table } from "@heroui/react";
-import { ThreeCubeIcon } from "./parts/icons/icons";
+import { StopwatchIcon, ThreeCubeIcon } from "./parts/icons/icons";
 import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { BestSolveButton } from "./parts/buttons/BestSolveButton";
@@ -49,8 +49,10 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
         f();
     }, [currentTime.category, solveList]);
 
+    const best = getBestAo5(currentTime.category, solveList);
+
     const elements = (
-        <div className="grid grid-cols-1 gap-2 justify-items-center">
+        <div className="grid grid-cols-1 gap-2 justify-items-center text-center">
             <Surface className="gap-3 rounded-3xl p-6 w-full" variant="tertiary">
                 <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col content-center">
@@ -63,7 +65,8 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
                         <h3 className="text-base font-semibold text-foreground">Best Ao5</h3>
                         <p className="text-sm text-muted">
                             <Button fullWidth>
-                                Example
+                                <StopwatchIcon />
+                                {(best.status == Status.Success && typeof best.result === "number") ? getFormattedTimeFromMS(best.result) : "No Ao5 Found"}
                             </Button>
                         </p>
                     </div>

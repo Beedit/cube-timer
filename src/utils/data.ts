@@ -190,6 +190,32 @@ const getBestSolve = (category: string, solveList: Solve[]): Result => {
     }
 };
 
+const getBestAo5 = (category: string, solveList: Solve[]): Result => {
+    const sameCategory = solveList.filter(solve => solve.category == category);
+    let lowest = Infinity;
+
+    sameCategory.forEach((solve, _index, solveList) => {
+        const previous = getPreviousXSolves(5, solve, solveList);
+
+        const ao5 = getAoX(previous, 1);
+
+        if (ao5 < lowest) {
+            lowest = ao5;
+        }
+    });
+
+    if (lowest != Infinity) {
+        return {
+            status: Status.Success,
+            result: lowest,
+        };
+    } else {
+        return {
+            status: Status.Fail,
+        };
+    }
+};
+
 export const timeInitialState: Time = {
     time: 0,
     date: 0,
@@ -219,4 +245,4 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve };
+export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5 };
