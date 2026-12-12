@@ -216,6 +216,18 @@ const getBestAo5 = (category: string, solveList: Solve[]): Result => {
     }
 };
 
+/**
+ * Gets the number of solves in a list of them with an optional category filter
+ * @param solvesList The list of solves
+ * @param category Optional category filter
+ * @returns The number of solves
+ */
+const getSolveCount = (solvesList: Solve[], category?: string) => {
+    const solves = (category) ? solvesList.filter(solve => solve.category == category) : solvesList;
+
+    return solves.length;
+};
+
 export const timeInitialState: Time = {
     time: 0,
     date: 0,
@@ -245,4 +257,4 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5 };
+export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount };

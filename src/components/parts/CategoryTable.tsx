@@ -28,6 +28,7 @@ export default function CategoryTable() {
                         <Table.Column isRowHeader>Categories</Table.Column>
                         <Table.Column>Scramble Type (cstimer)</Table.Column>
                         <Table.Column>Scramble Length</Table.Column>
+                        <Table.Column>Number of solves</Table.Column>
                         <Table.Column></Table.Column>
                     </Table.Header>
                     <TableBody>
