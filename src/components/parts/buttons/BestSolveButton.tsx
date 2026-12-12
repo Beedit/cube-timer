@@ -1,4 +1,4 @@
-import { Button, useOverlayState } from "@heroui/react";
+import { Button, Tooltip, useOverlayState } from "@heroui/react";
 import { TopRankingIcon } from "../icons/icons";
 import { SolveMenu } from "../../menus/SolveMenu";
 import type { Solve } from "../../../utils/interfaces/Solve";
@@ -10,15 +10,23 @@ export const BestSolveButton = ({ solve }: { solve?: Solve }) => {
     return (solve)
         ? (
             <>
-                <Button
-                    onPress={() => {
-                        aboutModalState.setOpen(true);
-                    }}
-                    fullWidth
-                >
-                    <TopRankingIcon />
-                    {getFormattedTime(solve)}
-                </Button>
+                <Tooltip delay={0}>
+                    <Tooltip.Trigger className="w-full">
+                        <Button
+                            onPress={() => {
+                                aboutModalState.setOpen(true);
+                            }}
+                            fullWidth
+                        >
+                            <TopRankingIcon />
+                            {getFormattedTime(solve)}
+                        </Button>
+                    </Tooltip.Trigger>
+                    <Tooltip.Content placement="bottom">
+                        <Tooltip.Arrow />
+                        View
+                    </Tooltip.Content>
+                </Tooltip>
                 <SolveMenu modalState={aboutModalState} solve={solve} />
             </>
 

@@ -57,9 +57,9 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
                 <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col content-center">
                         <h3 className="text-base justify-center font-semibold text-foreground">Best Solve</h3>
-                        <p className="text-sm text-muted justify-center ">
+                        <div className="text-sm text-muted justify-center ">
                             {bestSolve}
-                        </p>
+                        </div>
                     </div>
                     <div className="flex flex-col content-center">
                         <h3 className="text-base font-semibold text-foreground">Best Ao5</h3>
