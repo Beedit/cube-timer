@@ -9,6 +9,7 @@ import { createContext, type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
 import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
 import confetti from "@hiseb/confetti";
+import type { Result } from "./interfaces/Result";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
     switch (action.type) {
@@ -60,9 +61,9 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
     switch (action.type) {
         case "add": {
             if (isSolve(action.data)) {
-                const c = action.data.category;
                 // Check if it is the fastest solve
-                if (Math.min(action.data.time, ...currentState.filter(solve => solve.category == c).map(value => value.time)) == action.data.time) {
+                const sol = getBestSolve(action.data.category, currentState);
+                if (sol.status == Status.Success && isSolve(sol.result) && sol.result.time > action.data.time) {
                     confetti({ size: 3, velocity: 500, fade: true, count: 500 });
                 }
                 return [...currentState, action.data];
@@ -88,7 +89,7 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
  * Formats the time when given in ms
  * @returns Time formatted in MM:SS:MsMs
  */
-const formatTimer = (time: number) => {
+const getFormattedTimeFromMS = (time: number) => {
     if (Number.isNaN(time)) {
         return "DNF";
     }
@@ -111,8 +112,8 @@ const formatTimer = (time: number) => {
  */
 const getAoX = (times: Solve[], removeFromEachEnd: number) => {
     times.sort((a, b) => {
-        const aTime = (a.dnf) ? Infinity : a.time;
-        const bTime = (b.dnf) ? Infinity : b.time;
+        const aTime = (a.dnf) ? Infinity : getRealTime(a);
+        const bTime = (b.dnf) ? Infinity : getRealTime(b);
 
         return (aTime > bTime) ? 1 : -1;
     });
@@ -135,8 +136,13 @@ const getMean = (times: Solve[]) => {
     return (!dnf) ? c / times.length : NaN;
 };
 
+/**
+ * Get the formatted time of the provided solve.
+ * @param solve The solve to get the formatted time of
+ * @returns String with the formatted time.
+ */
 const getFormattedTime = (solve: Solve) => {
-    return formatTimer(getRealTime(solve)) + ((solve.plusTwo > 0) ? "+" : "");
+    return getFormattedTimeFromMS(getRealTime(solve)) + ((solve.plusTwo > 0) ? "+" : "");
 };
 
 /**
@@ -151,6 +157,37 @@ const getPreviousXSolves = (amount: number, solve: Solve, solveList: Solve[]) =>
     const onlySameCat: Solve[] = solveList.sort((a, b) => (a.date > b.date) ? 1 : -1).filter(s => s.category == solve.category);
 
     return onlySameCat.slice(onlySameCat.indexOf(solve) - (amount - 1), onlySameCat.indexOf(solve) + 1);
+};
+
+const getBestSolve = (category: string, solveList: Solve[]): Result => {
+    const sameCategory = solveList.filter(solve => solve.category == category && !solve.dnf);
+    let lowest: Solve = {
+        time: Infinity,
+        date: 0,
+        scramble: "",
+        category: "",
+        id: 0,
+        dnf: false,
+        plusTwo: 0,
+        note: "",
+    };
+
+    sameCategory.forEach((solve) => {
+        if (getRealTime(solve) < lowest.time) {
+            lowest = solve;
+        }
+    });
+
+    if (lowest.time != Infinity) {
+        return {
+            status: Status.Success,
+            result: lowest,
+        };
+    } else {
+        return {
+            status: Status.Fail,
+        };
+    }
 };
 
 export const timeInitialState: Time = {
@@ -182,4 +219,4 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, formatTimer, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves };
+export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve };

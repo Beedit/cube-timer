@@ -2,7 +2,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import GlassBox from "./parts/GlassBox";
 import { getSolveByID, submit } from "../utils/api";
-import { formatTimer, SetSolveListData, SetTimeData, TimeData } from "../utils/data";
+import { getFormattedTimeFromMS, SetSolveListData, SetTimeData, TimeData } from "../utils/data";
 import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { toast } from "@heroui/react";
@@ -144,7 +144,7 @@ export default function Timer() {
     return (
         <GlassBox>
             <div className="text-[6vw] font-bold h-full flex items-center justify-center transition" ref={timerElement}>
-                {formatTimer(localTime)}
+                {getFormattedTimeFromMS(localTime)}
             </div>
         </GlassBox>
     );

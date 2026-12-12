@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import GlassBox from "./parts/GlassBox";
-import { formatTimer, getAoX, SolveListData, TimeData } from "../utils/data";
+import { getFormattedTimeFromMS, getAoX, SolveListData, TimeData } from "../utils/data";
 
 export default function Infobox() {
     const solveData = useContext(SolveListData);
@@ -33,13 +33,13 @@ export default function Infobox() {
                 <div className="grid justify-center w-full h-full gap-3 col-start-1 content-center-safe">
                     <div>
                         Ao5:
-                        {" " + String((typeof averages.ao5 == "number") ? formatTimer(averages.ao5) : averages.ao12)}
+                        {" " + String((typeof averages.ao5 == "number") ? getFormattedTimeFromMS(averages.ao5) : averages.ao12)}
                     </div>
                 </div>
                 <div className="grid justify-center w-full h-full gap-3 col-start-2 content-center-safe">
                     <div>
                         Ao12:
-                        {" " + String((typeof averages.ao12 == "number") ? formatTimer(averages.ao12) : averages.ao12)}
+                        {" " + String((typeof averages.ao12 == "number") ? getFormattedTimeFromMS(averages.ao12) : averages.ao12)}
                     </div>
                 </div>
             </div>

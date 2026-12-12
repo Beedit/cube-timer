@@ -2,12 +2,16 @@
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
-import { formatTimer, getAoX, getPreviousXSolves, SolveListData, TimeData } from "../utils/data";
+import { getFormattedTimeFromMS, getAoX, getBestSolve, getPreviousXSolves, SolveListData, TimeData } from "../utils/data";
 import { Button, EmptyState, Surface, Table } from "@heroui/react";
 import { ThreeCubeIcon } from "./parts/icons/icons";
+import { Status } from "../utils/enums/Status";
+import { isSolve } from "../utils/interfaces/Solve";
+import { BestSolveButton } from "./parts/buttons/BestSolveButton";
 
 export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     const [children, setChildren] = useState<ReactNode[]>();
+    const [bestSolve, setBestSolve] = useState<ReactNode>();
     const solveList = useContext(SolveListData);
     const currentTime = useContext(TimeData);
 
@@ -20,12 +24,24 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
                 if (solve.category == currentTime.category) {
                     const prev5 = getPreviousXSolves(5, solve, solveList);
 
-                    timesList.push(<SolveTableRow solve={solve} key={solve.id} number={c} ao5={(prev5.length >= 5) ? formatTimer(getAoX(prev5, 1)) : ""} />);
+                    timesList.push(<SolveTableRow solve={solve} key={solve.id} number={c} ao5={(prev5.length >= 5) ? getFormattedTimeFromMS(getAoX(prev5, 1)) : ""} />);
                     c++;
                 }
             });
 
             setChildren(timesList.reverse());
+        };
+
+        f();
+    }, [currentTime.category, solveList]);
+
+    useEffect(() => {
+        const f = () => {
+            const best = getBestSolve(currentTime.category, solveList);
+
+            if (best.status == Status.Success && isSolve(best.result)) {
+                setBestSolve(<BestSolveButton solve={best.result} />);
+            }
         };
 
         f();
@@ -38,9 +54,7 @@ export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
                     <div className="flex flex-col content-center">
                         <h3 className="text-base justify-center font-semibold text-foreground">Best Solve</h3>
                         <p className="text-sm text-muted justify-center ">
-                            <Button fullWidth>
-                                Example
-                            </Button>
+                            {bestSolve}
                         </p>
                     </div>
                     <div className="flex flex-col content-center">

@@ -1,7 +1,7 @@
 import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, ToggleButton } from "@heroui/react";
 import { type Solve } from "../../utils/interfaces/Solve";
 import { BinIcon, NoIcon, ThreeCubeIcon } from "../parts/icons/icons";
-import { formatTimer, getFormattedTime, SetSolveListData } from "../../utils/data";
+import { getFormattedTimeFromMS, getFormattedTime, SetSolveListData } from "../../utils/data";
 import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";
 import { useContext, useState } from "react";
@@ -56,10 +56,10 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                                 {`Solve${(solve.id) ? " " + solve.id : ""}: ${getFormattedTime(solve)} on ${new Date(solve.date).toLocaleDateString()}`}
                             </b>
                             <br />
-                            {`Real Time: ${formatTimer(solve.time)}`}
-                            <br />
+                            {`Real Time: ${getFormattedTimeFromMS(solve.time)}`}
+                            {(solve.plusTwo > 0) ? <br /> : ""}
                             {((solve.plusTwo > 0) ? `+${solve.plusTwo} * 2 seconds` : "")}
-                            <br />
+                            {(solve.dnf) ? <br /> : ""}
                             {(solve.dnf) ? "DNF" : ""}
                         </Modal.Heading>
                     </Modal.Header>
