@@ -39,6 +39,7 @@
     "tauri": "cargo tauri"
   },
   "devDependencies": {
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/he": "^1.2.3",

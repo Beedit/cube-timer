@@ -5,6 +5,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import stylistic from "@stylistic/eslint-plugin";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import css from "@eslint/css";
 
 export default defineConfig([
     ...nextVitals,
@@ -39,6 +40,19 @@ export default defineConfig([
             },
         },
     },
+    {
+        files: ["**/*.css"],
+        language: "css/css",
+        plugins: {
+            css,
+            "@stylistic": stylistic,
+
+        },
+        extends: ["css/recommended"],
+        rules: {
+        },
+    },
+
     globalIgnores(
         [
             ".next/**",
