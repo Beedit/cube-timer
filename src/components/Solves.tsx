@@ -11,7 +11,7 @@ import { BestSolveButton } from "./parts/buttons/BestSolveButton";
 
 export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     const [children, setChildren] = useState<ReactNode[]>();
-    const [bestSolve, setBestSolve] = useState<ReactNode>();
+    const [bestSolve, setBestSolve] = useState<ReactNode>(<BestSolveButton />);
     const solveList = useContext(SolveListData);
     const currentTime = useContext(TimeData);
 

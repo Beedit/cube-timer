@@ -24,14 +24,21 @@ export default function Page() {
         const f = async () => {
             const theme = await getSetting("theme");
             if (typeof theme === "string") setTheme(theme);
+        };
+        void f();
+    }, [setTheme]);
+
+    useEffect(() => {
+        const f = async () => {
             const compatible = await checkCompatability();
             if (compatible.status != Status.Success) {
                 toast("Incompatible server. Check that the address is correct in settings and that the server is running a compatible version. Some features may not work or behave in unexpected ways.", { variant: "danger" });
                 void error("Incompatible server: " + String(compatible.result));
             }
         };
+
         void f();
-    }, [setTheme]);
+    }, []);
 
     return (
         <Providers>
