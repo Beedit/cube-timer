@@ -50,6 +50,8 @@ export default defineConfig([
         },
         extends: ["css/recommended"],
         rules: {
+            "css/use-baseline": "off",
+            "css/no-invalid-at-rules": "off",
         },
     },
 

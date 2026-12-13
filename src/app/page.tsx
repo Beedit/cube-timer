@@ -4,7 +4,6 @@ import Preview from "../components/Preview";
 import Scramble from "../components/Scramble";
 import Settings from "../components/Settings";
 import Timer from "../components/Timer";
-import "./globals.css";
 
 import Solves from "../components/Solves";
 import { useEffect } from "react";
