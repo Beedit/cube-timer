@@ -1,15 +1,15 @@
-import { Button, Table } from "@heroui/react";
+import { Table } from "@heroui/react";
 import type { Category } from "../../utils/interfaces/Category";
-import { BinIcon } from "./icons/icons";
 import { useContext } from "react";
 import { getSolveCount, SetCategoryData, SolveListData } from "../../utils/data";
 import { deleteCategory } from "../../utils/api";
+import { DeleteButton } from "./buttons/DeleteButton";
 
 const CategoryRow = ({ category }: { category: Category }) => {
     const updateCategory = useContext(SetCategoryData);
     const solveList = useContext(SolveListData);
 
-    const onPress = (category: Category) => {
+    const delCatFromClientAndServer = (category: Category) => {
         void deleteCategory(category.categoryName);
         updateCategory({
             type: "remove",
@@ -24,9 +24,7 @@ const CategoryRow = ({ category }: { category: Category }) => {
             <Table.Cell>{category.scrambleLength}</Table.Cell>
             <Table.Cell>{getSolveCount(solveList, category.categoryName)}</Table.Cell>
             <Table.Cell>
-                <Button variant="danger" onPress={() => onPress(category)}>
-                    <BinIcon />
-                </Button>
+                <DeleteButton deleteFunction={() => delCatFromClientAndServer(category)} variant="icon" />
             </Table.Cell>
         </Table.Row>
     );

@@ -23,7 +23,7 @@ export default function CategoryTable() {
     return (
         <Table>
             <Table.ScrollContainer>
-                <Table.Content>
+                <Table.Content aria-label="Categories">
                     <Table.Header>
                         <Table.Column isRowHeader>Categories</Table.Column>
                         <Table.Column>Scramble Type (cstimer)</Table.Column>

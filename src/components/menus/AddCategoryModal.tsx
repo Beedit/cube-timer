@@ -72,7 +72,7 @@ export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateRe
         >
             <Modal.Container size="lg">
                 <Modal.Dialog>
-                    <Modal.CloseTrigger />
+                    <Modal.CloseTrigger onPress={() => modalState.close()} />
                     <Modal.Header>
                         <Modal.Icon>
                             <CogIcon />

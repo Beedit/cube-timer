@@ -143,7 +143,7 @@ export default function Timer() {
 
     return (
         <GlassBox>
-            <div className="text-[6vw] font-bold h-full flex items-center justify-center transition" ref={timerElement}>
+            <div className="text-[6vw] font-bold h-full flex items-center justify-center" ref={timerElement}>
                 {getFormattedTimeFromMS(localTime)}
             </div>
         </GlassBox>
