@@ -31,8 +31,8 @@ jobs:
             -
                 name: install dependencies (Ubuntu only)
                 if: >-
-                    matrix.platform == 'ubuntu-22.04' || matrix.platform ==
-                    'ubuntu-22.04-arm'
+                    matrix.platform == 'ubuntu-26.04' || matrix.platform ==
+                    'ubuntu-26.04-arm'
                 run: >
                     sudo apt-get update
 
