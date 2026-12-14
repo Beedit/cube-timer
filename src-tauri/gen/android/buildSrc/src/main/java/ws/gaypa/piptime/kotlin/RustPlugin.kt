@@ -31,16 +31,16 @@ open class RustPlugin : Plugin<Project> {
             productFlavors {
                 create("universal") {
                     dimension = "abi"
-                    ndk {
-                        abiFilters += abiList
-                    }
+//                    ndk {
+//                        abiFilters += abiList
+//                    }
                 }
                 defaultArchList.forEachIndexed { index, arch ->
                     create(arch) {
                         dimension = "abi"
-                        ndk {
-                            abiFilters.add(defaultAbiList[index])
-                        }
+//                        ndk {
+//                            abiFilters.add(defaultAbiList[index])
+//                        }
                     }
                 }
             }
