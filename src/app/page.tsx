@@ -6,7 +6,7 @@ import Settings from "../components/Settings";
 import Timer from "../components/Timer";
 
 import Solves from "../components/Solves";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { getSetting } from "../utils/config";
 import { checkCompatability } from "../utils/api";
@@ -15,6 +15,8 @@ import { toast } from "@heroui/react";
 import { Providers } from "./providers";
 import { error } from "@tauri-apps/plugin-log";
 import MobileDrawer from "../components/parts/MobileDrawer";
+import { isValidTheme } from "../utils/types/themes";
+import { isSetUp } from "../utils/data";
 
 export default function Page() {
     const { setTheme } = useTheme();
@@ -22,7 +24,7 @@ export default function Page() {
     useEffect(() => {
         const f = async () => {
             const theme = await getSetting("theme");
-            if (typeof theme === "string") setTheme(theme);
+            if (isValidTheme(theme)) setTheme(theme);
         };
         void f();
     }, [setTheme]);
