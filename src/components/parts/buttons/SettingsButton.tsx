@@ -1,8 +1,10 @@
 import { Button, useOverlayState } from "@heroui/react";
 import { CogIcon } from "../icons/icons";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { getSetting, updateSetting } from "../../../utils/config";
 import { SettingsModal } from "../../menus/SettingsModal";
+import { reloadServer, SetCategoryData, SetSolveListData } from "../../../utils/data";
+import { info } from "@tauri-apps/plugin-log";
 
 export const SettingsButton = () => {
     const settingsModalState = useOverlayState({
@@ -14,6 +16,10 @@ export const SettingsButton = () => {
     });
 
     const [serverContent, setServerContent] = useState("");
+    const [serverChanged, setServerChanged] = useState(false);
+
+    const setSolveList = useContext(SetSolveListData);
+    const setCategoryList = useContext(SetCategoryData);
 
     const getSettings = async () => {
         const serverAddress = await getSetting("server");
@@ -23,13 +29,20 @@ export const SettingsButton = () => {
         }
     };
 
-    async function openSettingsModal() {
+    const openSettingsModal = async () => {
         await getSettings();
-    }
+    };
 
-    function closeSettingsModal() {
+    const closeSettingsModal = () => {
+        void info("Setting new server: " + (serverContent ?? "https://localhost:5000"));
         void updateSetting("server", serverContent ?? "https://localhost:5000");
-    }
+
+        if (serverChanged == true) {
+            void reloadServer(setSolveList, setCategoryList);
+        }
+
+        setServerChanged(false);
+    };
     return (
         <>
             <Button
@@ -42,7 +55,7 @@ export const SettingsButton = () => {
                 Settings
                 <CogIcon isText />
             </Button>
-            <SettingsModal modalState={settingsModalState} serverContent={serverContent} setServerContent={setServerContent} />
+            <SettingsModal modalState={settingsModalState} serverContent={serverContent} setServerContent={setServerContent} setServerChanged={setServerChanged} />
         </>
 
     );

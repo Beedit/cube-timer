@@ -279,8 +279,8 @@ const getAllCategories = async (): Promise<Result> => {
     });
 };
 
-const checkCompatability = async (): Promise<Result> => {
-    return await axios.get(await getServer() + "/version").then((response) => {
+const checkCompatability = async (serverUrl?: string): Promise<Result> => {
+    return await axios.get((serverUrl ?? await getServer()) + "/version").then((response) => {
         if (
             isResponse(response.data)
             && response.data.success
