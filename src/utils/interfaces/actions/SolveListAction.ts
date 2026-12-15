@@ -1,8 +1,8 @@
 import type { Solve } from "../Solve";
 
 export interface SolveListAction {
-    type: "add" | "remove" | "editSolve"
-    data: Solve | {
+    type: "add" | "remove" | "editSolve" | "clear"
+    data?: Solve | {
         id: number
         data: {
             dnf?: boolean

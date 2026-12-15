@@ -1,6 +1,6 @@
 import type { Category } from "../Category";
 
 export interface CategoryAction {
-    type: "add" | "remove"
+    type: "add" | "remove" | "clear"
     data?: number | string | Category
 }

@@ -1,7 +1,8 @@
 {
     "apiName": "cube-timer-api",
     "versions": [
-        "0.0.1"
+        "0.0.1",
+        "1.0.0"
     ],
     "config": {
         "defaults": {
@@ -10,7 +11,8 @@
                 "categoryName": "3x3",
                 "puzzleType": "333"
             },
-            "theme": "system"
+            "theme": "system",
+            "setupComplete": false
         }
     },
     "competitions": [

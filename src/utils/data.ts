@@ -10,6 +10,7 @@ import type { SolveListAction } from "./interfaces/actions/SolveListAction";
 import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
 import confetti from "@hiseb/confetti";
 import type { Result } from "./interfaces/Result";
+import { getSetting } from "./config";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
     switch (action.type) {
@@ -54,6 +55,8 @@ const updateCategories = (currentState: Category[], action: CategoryAction) => {
         }
         case "remove":
             return currentState.filter(item => item.categoryName != action.data);
+        case "clear":
+            return [];
     }
 };
 
@@ -70,18 +73,31 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
             }
             return currentState;
         }
-        case "remove":
-            return currentState.filter(item => item.id != action.data.id);
+        case "remove": {
+            if (action.data?.id) {
+                const id = action.data.id;
+                return currentState.filter(item => item.id != id);
+            }
+
+            return currentState;
+        }
         case "editSolve": {
-            const x = currentState.find(solve => solve.id == action.data.id);
-            if (!isSolve(action.data) && action.data.data && x) {
-                return [...currentState.filter(item => item.id != action.data.id), {
-                    ...x,
-                    ...action.data.data,
-                }].sort((a, b) => (a.date > b.date) ? 1 : -1);
+            if (action.data?.id) {
+                const id = action.data.id;
+                const x = currentState.find(solve => solve.id == id);
+                if (!isSolve(action.data) && action.data.data && x) {
+                    return [...currentState.filter(item => item.id != id), {
+                        ...x,
+                        ...action.data.data,
+                    }].sort((a, b) => (a.date > b.date) ? 1 : -1);
+                }
             }
             return currentState;
         }
+        case "clear":
+            return [];
+        default:
+            return currentState;
     }
 };
 
@@ -228,6 +244,39 @@ const getSolveCount = (solvesList: Solve[], category?: string) => {
     return solves.length;
 };
 
+const reloadServer = async (updateSolves: ActionDispatch<[action: SolveListAction]>, updateCategories: ActionDispatch<[action: CategoryAction]>) => {
+    updateSolves({
+        type: "clear",
+    });
+
+    updateCategories({
+        type: "clear",
+    });
+
+    const solvesRes = await getAllSolves();
+    const categoriesRes = await getAllCategories();
+
+    if (solvesRes.status == Status.Success && isSolveArray(solvesRes.result)) {
+        solvesRes.result.forEach((solve) => {
+            updateSolves({
+                type: "add",
+                data: solve,
+            });
+        });
+    }
+
+    if (categoriesRes.status == Status.Success && isCategoryArray(categoriesRes.result)) {
+        categoriesRes.result.forEach((category) => {
+            updateCategories({
+                type: "add",
+                data: category,
+            });
+        });
+    }
+};
+
+export const isSetUp = Boolean(await getSetting("setupComplete"));
+
 export const timeInitialState: Time = {
     time: 0,
     date: 0,
@@ -257,4 +306,4 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount };
+export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer };
