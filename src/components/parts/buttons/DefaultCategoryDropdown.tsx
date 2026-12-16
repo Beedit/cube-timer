@@ -1,18 +1,21 @@
 "use client";
 import { Button, Dropdown, Header, Label } from "@heroui/react";
-import { useContext, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Category } from "../../../utils/interfaces/Category";
 import { updateSetting } from "../../../utils/config";
 import { ArrowIcon } from "../icons/icons";
 import { CategoryData } from "../../../utils/data";
 
-export default function DefaultCategoryDropdown() {
+export default function DefaultCategoryDropdown({ postUseFunction }: { postUseFunction?: () => void }) {
     const [children, setChildren] = useState<ReactNode[]>();
     const categories = useContext(CategoryData);
 
-    const onItemClick = (category: Category) => {
+    const onItemClick = useCallback((category: Category) => {
         void updateSetting("defaultCategory", category);
-    };
+        if (postUseFunction) {
+            postUseFunction();
+        }
+    }, [postUseFunction]);
 
     useEffect(() => {
         const f = () => {
@@ -32,7 +35,7 @@ export default function DefaultCategoryDropdown() {
         };
 
         f();
-    }, [categories]);
+    }, [categories, onItemClick]);
 
     return (
         <>

@@ -6,24 +6,31 @@ import Settings from "../components/Settings";
 import Timer from "../components/Timer";
 
 import Solves from "../components/Solves";
-import { useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { useTheme } from "next-themes";
 import { getSetting } from "../utils/config";
 import { checkCompatability } from "../utils/api";
 import { Status } from "../utils/enums/Status";
-import { Surface, toast } from "@heroui/react";
+import { Surface, toast, useOverlayState } from "@heroui/react";
 import { Providers } from "./providers";
 import { error } from "@tauri-apps/plugin-log";
 import MobileDrawer from "../components/parts/MobileDrawer";
 import { isValidTheme } from "../utils/types/themes";
-// import { isSetUp } from "../utils/data";
+import { isSetUp } from "../utils/data";
 import { ThreeCubeIcon } from "../components/parts/icons/icons";
+import { ConfigMenu } from "../components/menus/ConfigMenu";
 
 export default function Page() {
     const { setTheme } = useTheme();
     const mainAppElementsRef = useRef<HTMLDivElement>(null);
     const loadingScreenRef = useRef<HTMLDivElement>(null);
-    // const [setupState, setSetupState] = useState(isSetUp);
+    const [setUp, setSetUp] = useState(isSetUp);
+    const configMenuState = useOverlayState({ onOpenChange(isOpen) {
+        if (!isOpen) {
+            setSetUp(true);
+            finishLoading();
+        }
+    } });
 
     const hideElement = (element: RefObject<HTMLElement | null>) => {
         element.current?.classList.add("hidden");
@@ -32,6 +39,11 @@ export default function Page() {
     const showElement = (element: RefObject<HTMLElement | null>) => {
         element.current?.classList.remove("hidden");
     };
+
+    const finishLoading = useCallback(() => {
+        hideElement(loadingScreenRef);
+        showElement(mainAppElementsRef);
+    }, []);
 
     useEffect(() => {
         const f = async () => {
@@ -44,20 +56,23 @@ export default function Page() {
     useEffect(() => {
         const f = async () => {
             const compatible = await checkCompatability();
-            if (compatible.status != Status.Success) {
-                toast("Incompatible server. Check that the address is correct in settings and that the server is running a compatible version. Some features may not work or behave in unexpected ways.", { variant: "danger" });
-                void error("Incompatible server: " + String(compatible.result));
+            if (compatible.status != Status.Success || !setUp) {
+                if (compatible.status != Status.Success) {
+                    toast("Incompatible server. Check that the address is correct in settings and that the server is running a compatible version. Some features may not work or behave in unexpected ways.", { variant: "danger" });
+                    void error("Incompatible server: " + String(compatible.result));
+                }
+                configMenuState.setOpen(true);
             } else {
-                hideElement(loadingScreenRef);
-                showElement(mainAppElementsRef);
+                finishLoading();
             }
         };
 
         void f();
-    }, []);
+    }, [configMenuState, finishLoading, setUp]);
 
     return (
         <Providers>
+            <ConfigMenu firstTimeSetup={isSetUp} modalState={configMenuState} />
             <Surface className="grid grid-rows-11 grid-cols-9 gap-4 w-screen h-screen font-bold text-center" ref={loadingScreenRef}>
                 <div className="row-start-5 col-start-5 content-center-safe">
                     <ThreeCubeIcon size="10x" />

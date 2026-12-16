@@ -9,8 +9,10 @@
             "server": "http://localhost:5000",
             "defaultCategory": {
                 "categoryName": "3x3",
-                "puzzleType": "333"
+                "puzzleType": "333",
+                "scrambleLength": 0
             },
+
             "theme": "system",
             "setupComplete": false
         }
