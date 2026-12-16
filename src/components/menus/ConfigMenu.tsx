@@ -104,7 +104,7 @@ export const ConfigMenu = ({ firstTimeSetup, modalState }: { firstTimeSetup: boo
                             <Modal.Heading><b>{getPage().header}</b></Modal.Heading>
                         </Modal.Header>
                         <Modal.Body>
-                            <div className="grid grid-rows-2">
+                            <div className="grid gap-3">
                                 {getPage().page}
                                 <div className="">
                                     {getPage().button}

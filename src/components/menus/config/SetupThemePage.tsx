@@ -1,4 +1,4 @@
-import { Description } from "@heroui/react";
+import { Description, TextField } from "@heroui/react";
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { ThemeSelector } from "../../parts/ThemeSelector";
 
@@ -7,11 +7,11 @@ export const SetupThemePage = ({ setSafeToContinue }: { setSafeToContinue: Dispa
         setSafeToContinue(true);
     }, [setSafeToContinue]);
     return (
-        <>
+        <TextField>
             <ThemeSelector />
             <Description>
                 Choose a theme!
             </Description>
-        </>
+        </TextField>
     );
 };
