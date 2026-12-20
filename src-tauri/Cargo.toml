@@ -1,6 +1,6 @@
 [package]
 name = "Piptime"
-version = "0.1.0"
+version = "0.1.1"
 description = "A Simple Rubik's Cube Timer App"
 authors = ["Pip"]
 edition = "2024"
