@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from "react";
 import GlassBox from "./parts/GlassBox";
 import { getSolveByID, submit } from "../utils/api";
 import { getFormattedTimeFromMS, SetSolveListData, SetTimeData, TimeData } from "../utils/data";
@@ -8,28 +8,38 @@ import { isSolve } from "../utils/interfaces/Solve";
 import { toast } from "@heroui/react";
 import { error } from "@tauri-apps/plugin-log";
 
-export default function Timer() {
+export default function Timer({ isRunning, setRunning, mainAppReference }: { isRunning: boolean, setRunning: Dispatch<SetStateAction<boolean>>, mainAppReference: RefObject<HTMLDivElement | null> }) {
+    // Context
     const timeData = useContext(TimeData);
     const setTimeData = useContext(SetTimeData);
     const updateSolveList = useContext(SetSolveListData);
-    const [isRunning, setRunning] = useState(false);
-    const [keyBindCheck, setKeyBindCheck] = useState(false);
+    // Checks if the timer has just been stopped and makes sure that you cant hold space down and start another time from one time to another
+    const [justFinishedSolve, setJustFinishedSolve] = useState(false);
+    // Current time stuff
     const [localTime, setTime] = useState(0);
     const timeRef = useRef(0);
     const interval = useRef<NodeJS.Timeout>(undefined);
     const spaceTime = useRef(0);
     const spaceStartTime = useRef(NaN);
+
+    // Refs
     const timerElement = useRef<HTMLDivElement>(null);
 
-    const startTimer = () => {
+    /**
+     * Starts the timer
+     */
+    const startTimer = useCallback(() => {
         spaceStartTime.current = NaN;
         spaceTime.current = NaN;
         setRunning(false);
         setTime(0);
         timeRef.current = Date.now();
         setRunning(true);
-    };
+    }, [setRunning]);
 
+    /**
+     * Stops the timer and submits the time
+     */
     const stopTimer = useCallback(async () => {
         setRunning(false);
 
@@ -55,7 +65,7 @@ export default function Timer() {
             data: Date.now(),
         });
         setTimeData({ type: "nextScramble" });
-    }, [localTime, timeData.category, timeData.scramble, setTimeData, updateSolveList]);
+    }, [setRunning, localTime, timeData.category, timeData.scramble, setTimeData, updateSolveList]);
 
     useEffect(() => {
         if (isRunning) {
@@ -69,9 +79,12 @@ export default function Timer() {
         };
     }, [isRunning]);
 
+    /**
+     * Handles recording how long the spacebar has been held down for
+     */
     useEffect(() => {
         const f = (key: KeyboardEvent) => {
-            if (key.code == "Space" && !keyBindCheck) {
+            if (key.code == "Space" && !justFinishedSolve && key.target == mainAppReference.current) {
                 if (Number.isNaN(spaceStartTime.current)) {
                     spaceStartTime.current = Date.now();
                 }
@@ -83,11 +96,14 @@ export default function Timer() {
         return () => {
             document.removeEventListener("keydown", f);
         };
-    }, [keyBindCheck]);
+    }, [mainAppReference, justFinishedSolve]);
 
+    /**
+     * Handles the changing of colours of the timer text
+     */
     useEffect(() => {
         const f = (key: KeyboardEvent) => {
-            if (key.code == "Space" && !keyBindCheck) {
+            if (key.code == "Space" && !justFinishedSolve && key.target == mainAppReference.current) {
                 if (spaceTime.current > 500) {
                     timerElement.current!.classList.remove("text-red-500");
                     timerElement.current!.classList.add("text-emerald-700");
@@ -102,12 +118,15 @@ export default function Timer() {
         return () => {
             document.removeEventListener("keydown", f);
         };
-    }, [keyBindCheck]);
+    }, [mainAppReference, justFinishedSolve]);
 
+    /**
+     * Handles stopping the timer and the justFinishedSolve boolean
+     */
     useEffect(() => {
         const f = (key: KeyboardEvent) => {
             if (key.code == "Space" && isRunning && !key.repeat) {
-                setKeyBindCheck(true);
+                setJustFinishedSolve(true);
                 void stopTimer();
             }
             return;
@@ -120,10 +139,13 @@ export default function Timer() {
         };
     }, [isRunning, stopTimer]);
 
+    /**
+     * Handles starting the timer
+     */
     useEffect(() => {
         const f = (key: KeyboardEvent) => {
             if (key.code == "Space") {
-                setKeyBindCheck(false);
+                setJustFinishedSolve(false);
                 if (spaceTime.current > 500) {
                     startTimer();
                 }
@@ -139,7 +161,7 @@ export default function Timer() {
         return () => {
             document.removeEventListener("keyup", f);
         };
-    }, []);
+    }, [startTimer]);
 
     return (
         <GlassBox>
