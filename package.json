@@ -27,6 +27,7 @@
     "postcss": "^8.5.32",
     "react": "^19.3.0",
     "react-hotkeys-hook": "^5.3.3",
+    "tailwind-animations": "^1.0.2",
     "tailwindcss": "^4.3.5"
   },
   "scripts": {
