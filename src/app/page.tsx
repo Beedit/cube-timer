@@ -25,6 +25,9 @@ export default function Page() {
     const mainAppElementsRef = useRef<HTMLDivElement>(null);
     const loadingScreenRef = useRef<HTMLDivElement>(null);
     const [setUp, setSetUp] = useState(isSetUp);
+    const [timerRunning, setTimerRunning] = useState(false);
+    const [classList, setClassList] = useState("");
+
     const configMenuState = useOverlayState({ onOpenChange(isOpen) {
         if (!isOpen) {
             setSetUp(true);
@@ -70,27 +73,39 @@ export default function Page() {
         void f();
     }, [configMenuState, finishLoading, setUp]);
 
+    useEffect(() => {
+        const f = () => {
+            if (timerRunning) {
+                setClassList("animate-fade-out animate-duration-200");
+            } else {
+                setClassList("animate-blurred-fade-in animate-duration-200");
+            }
+        };
+
+        f();
+    }, [timerRunning]);
+
     return (
         <Providers>
             <ConfigMenu firstTimeSetup={isSetUp} modalState={configMenuState} />
             <Surface className="grid grid-rows-11 grid-cols-9 gap-4 w-screen h-screen font-bold text-center" ref={loadingScreenRef}>
-                <div className="row-start-5 col-start-5 content-center-safe">
+                <div className="row-start-5 col-start-5 content-center-safe animate-blurred-fade-in animate-duration-1000">
                     <ThreeCubeIcon size="10x" />
                 </div>
-                <div className="row-start-7 col-start-5 content-center-safe text-5xl">
-                    <h1>
+                <div className="row-start-7 col-start-5 content-center-safe text-5xl animate-blurred-fade-in animate-duration-1000">
+                    <h1 className="">
                         Loading
                     </h1>
                 </div>
             </Surface>
-            <div className="hidden" ref={mainAppElementsRef}>
+            <div className="hidden" ref={mainAppElementsRef} tabIndex={0}>
                 <div className="grid gap-4 w-screen h-screen p-4 grid-cols-5 grid-rows-10 md:grid-cols-9 md:grid-rows-9">
-                    <div className="col-span-5 row-start-1 col-start-1 md:col-start-4 md:col-span-3"><Scramble /></div>
-                    <div className="col-span-5 col-start-1 row-span-3 row-start-4 md:row-start-3 md:col-start-4 md:col-span-3"><Timer /></div>
-                    <div className="col-span-5 col-start-1 row-start-7 md:col-start-4 md:col-span-3"><Infobox /></div>
-                    <div className="col-span-5 col-start-1 row-span-2 row-start-9 md:row-start-8 md:col-start-4 md:col-span-3"><Preview /></div>
-                    <div className="hidden col-span-2 col-start-8 row-span-5 md:row-start-5 md:block"><Settings /></div>
-                    <div className="hidden col-span-2 col-start-1 md:row-start-1 row-span-9 md:block"><Solves /></div>
+                    <div className={"col-span-5 row-start-1 col-start-1 md:col-start-4 md:col-span-3" + ` ${classList}`}><Scramble /></div>
+                    <div className="col-span-5 col-start-1 row-span-3 row-start-4 md:row-start-3 md:col-start-4 md:col-span-3"><Timer mainAppReference={mainAppElementsRef} isRunning={timerRunning} setRunning={setTimerRunning} /></div>
+                    <div className={"col-span-5 col-start-1 row-start-7 md:col-start-4 md:col-span-3" + ` ${classList}`}><Infobox /></div>
+                    <div className={"col-span-5 col-start-1 row-span-2 row-start-9 md:row-start-8 md:col-start-4 md:col-span-3" + ` ${classList}`}><Preview /></div>
+                    <div className={"hidden col-span-2 col-start-8 row-span-5 md:row-start-5 md:block" + ` ${classList}`}><Settings /></div>
+                    <div className={"hidden col-span-2 col-start-1 md:row-start-1 row-span-9 md:block" + ` ${classList}`}><Solves /></div>
                 </div>
                 <div className="md:hidden fixed bottom-10 right-10"><MobileDrawer /></div>
             </div>
