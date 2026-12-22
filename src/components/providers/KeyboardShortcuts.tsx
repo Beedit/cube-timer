@@ -1,7 +1,7 @@
 import { useContext, type ReactNode } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { SetSolveListData, SolveListData, TimeData } from "../../utils/data";
-import { setPlusTwo } from "../../utils/api";
+import { setDnf, setPlusTwo } from "../../utils/api";
 import { Status } from "../../utils/enums/Status";
 
 export const KeyboardShortcuts = ({ children }: { children: ReactNode }) => {
@@ -39,7 +39,27 @@ export const KeyboardShortcuts = ({ children }: { children: ReactNode }) => {
     /**
      * Previous solve DNF
      */
-    // useHotkeys("mod+d", () => {}, []);
+    useHotkeys("mod+d", () => {
+        const solves = solveList.filter(solve => solve.category == currentSolveData.category)
+            .sort((a, b) => (a.date > b.date) ? 1 : -1)
+            .toReversed();
+
+        const solve = solves[0];
+        const newDnf = !solve.dnf;
+        void setDnf(solve.id, newDnf).then((res) => {
+            if (res.status == Status.Success) {
+                updateSolveList({
+                    type: "editSolve",
+                    data: {
+                        id: solve.id,
+                        data: {
+                            dnf: newDnf,
+                        },
+                    },
+                });
+            }
+        });
+    }, [solveList, updateSolveList, currentSolveData]);
 
     return (
         <>
