@@ -1,13 +1,15 @@
 "use client";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { useReducer } from "react";
-import { updateSolveList, categoriesInitialState, CategoryData, SetCategoryData, SetSolveListData, SetTimeData, SolveListData, solveListInitialState, TimeData, timeInitialState, updateCategories, updateTimeData } from "../utils/data";
+import { useReducer, useState } from "react";
+import { updateSolveList, categoriesInitialState, CategoryData, SetCategoryData, SetSolveListData, SetTimeData, SolveListData, solveListInitialState, TimeData, timeInitialState, updateCategories, updateTimeData, initialTimerType, TimerType, SetTimerType } from "../utils/data";
 import { Toast } from "@heroui/react";
+import type { timerTypes } from "../utils/types/timerTypes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     const [currentSolveData, setSolveData] = useReducer(updateTimeData, timeInitialState);
     const [categoryData, setCategoryData] = useReducer(updateCategories, categoriesInitialState);
     const [solveListData, setSolveListData] = useReducer(updateSolveList, solveListInitialState);
+    const [timerType, setTimerType] = useState<timerTypes>(initialTimerType);
 
     return (
         <NextThemesProvider
@@ -22,7 +24,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
                         <SetCategoryData value={setCategoryData}>
                             <SolveListData value={solveListData}>
                                 <SetSolveListData value={setSolveListData}>
-                                    {children}
+                                    <TimerType value={timerType}>
+                                        <SetTimerType value={setTimerType}>
+                                            {children}
+                                        </SetTimerType>
+                                    </TimerType>
                                 </SetSolveListData>
                             </SolveListData>
                         </SetCategoryData>

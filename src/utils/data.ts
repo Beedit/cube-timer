@@ -11,6 +11,7 @@ import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Sol
 import confetti from "@hiseb/confetti";
 import type { Result } from "./interfaces/Result";
 import { getSetting } from "./config";
+import { isTimerTypes, type timerTypes } from "./types/timerTypes";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
     switch (action.type) {
@@ -290,6 +291,15 @@ export const categoriesInitialState = (categoriesStatus == Status.Success && isC
 
 const { status: solvesStatus, result: solvesResult } = await getAllSolves();
 export const solveListInitialState = (solvesStatus == Status.Success && isSolveArray(solvesResult)) ? solvesResult : [];
+
+const configTimerType = await getSetting("timerType");
+
+export const initialTimerType = (isTimerTypes(configTimerType)) ? configTimerType : "button";
+
+export const TimerType = createContext<timerTypes>(initialTimerType);
+export const SetTimerType = createContext<ActionDispatch<[data: timerTypes]>>(() => {
+    return;
+});
 
 export const TimeData = createContext<Time>(timeInitialState);
 export const SetTimeData = createContext<ActionDispatch<[action: TimeAction]>>(() => {

@@ -14,7 +14,8 @@
             },
 
             "theme": "system",
-            "setupComplete": false
+            "setupComplete": false,
+            "timerType": "button"
         }
     },
     "competitions": [
