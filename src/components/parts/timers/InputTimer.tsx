@@ -40,10 +40,13 @@ export const InputTimer = ({ submitSolve }: { submitSolve: (time: number, plusTw
     };
 
     const handleSubmit = (event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key == "Enter") {
+        if (event.key == "Enter" && inputContent.length > 0) {
             const conv = convertStringToNumber(inputContent);
             void submitSolve(conv.final, conv.plusTwo);
-            if (inputRef.current) inputRef.current.value = "";
+            if (inputRef.current) {
+                inputRef.current.value = "";
+                setInputContent("");
+            }
         }
     };
 
