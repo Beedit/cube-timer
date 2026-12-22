@@ -4,7 +4,7 @@ import GlassBox from "./parts/GlassBox";
 import { SetSolveListData, SetTimeData, TimeData, TimerType } from "../utils/data";
 import { ButtonTimer } from "./parts/timers/ButtonTimer";
 import { toast } from "@heroui/react";
-import { submit, getSolveByID } from "../utils/api";
+import { submit, getSolveByID, setPlusTwo } from "../utils/api";
 import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { error } from "@tauri-apps/plugin-log";
@@ -19,11 +19,15 @@ export default function Timer({ isRunning, setRunning, mainAppReference }: { isR
     const setTimeData = useContext(SetTimeData);
     const updateSolveList = useContext(SetSolveListData);
 
-    const submitSolve = useCallback(async (localTime: number) => {
+    const submitSolve = useCallback(async (localTime: number, plusTwo?: boolean) => {
         const solveID = await submit(localTime, Date.now(), timeData.category, timeData.scramble);
         if (solveID.status == Status.Success && typeof solveID.result === "number") {
             const solve = await getSolveByID(solveID.result);
             if (solve.status == Status.Success && isSolve(solve.result)) {
+                if (plusTwo) {
+                    solve.result.plusTwo = 1;
+                    void setPlusTwo(solve.result.id, 1);
+                }
                 updateSolveList({
                     type: "add",
                     data: solve.result,
@@ -56,7 +60,7 @@ export default function Timer({ isRunning, setRunning, mainAppReference }: { isR
                     break;
                 }
                 case "input": {
-                    setTimerElement(<InputTimer />);
+                    setTimerElement(<InputTimer submitSolve={submitSolve} />);
                     break;
                 }
             }
