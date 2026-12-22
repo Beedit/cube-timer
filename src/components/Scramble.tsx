@@ -20,7 +20,7 @@ export default function Scramble() {
 
     return (
         <GlassBox>
-            <div className="text-[1.5rem] md:text-[1.5vh] text-center font-bold h-full flex items-center justify-center">
+            <div className="text-[1em] md:text-[1.2em] text-center font-bold h-full flex items-center justify-center">
                 {time.scramble}
             </div>
         </GlassBox>
