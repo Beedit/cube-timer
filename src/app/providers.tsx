@@ -3,6 +3,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { useReducer, useState } from "react";
 import { updateSolveList, categoriesInitialState, CategoryData, SetCategoryData, SetSolveListData, SetTimeData, SolveListData, solveListInitialState, TimeData, timeInitialState, updateCategories, updateTimeData, initialTimerType, TimerType, SetTimerType } from "../utils/data";
 import { Toast } from "@heroui/react";
+import { KeyboardShortcuts } from "../components/providers/KeyboardShortcuts";
 import type { timerTypes } from "../utils/types/timerTypes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -26,7 +27,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
                                 <SetSolveListData value={setSolveListData}>
                                     <TimerType value={timerType}>
                                         <SetTimerType value={setTimerType}>
-                                            {children}
+                                            <KeyboardShortcuts>
+                                                {children}
+                                            </KeyboardShortcuts>
                                         </SetTimerType>
                                     </TimerType>
                                 </SetSolveListData>

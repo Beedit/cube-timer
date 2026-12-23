@@ -11,6 +11,7 @@ import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Sol
 import confetti from "@hiseb/confetti";
 import type { Result } from "./interfaces/Result";
 import { getSetting } from "./config";
+import { platform } from "@tauri-apps/plugin-os";
 import { isTimerTypes, type timerTypes } from "./types/timerTypes";
 
 const updateTimeData = (currentState: Time, action: TimeAction) => {
@@ -316,4 +317,9 @@ export const SetSolveListData = createContext<ActionDispatch<[action: SolveListA
     return;
 });
 
-export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer };
+const getOs = () => {
+    if (typeof window === "undefined") return;
+    return platform();
+};
+
+export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer, getOs };
