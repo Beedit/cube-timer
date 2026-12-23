@@ -48,6 +48,7 @@ export default function Page() {
         showElement(mainAppElementsRef);
     }, []);
 
+    // Get the saved theme and apply it.
     useEffect(() => {
         const f = async () => {
             const theme = await getSetting("theme");

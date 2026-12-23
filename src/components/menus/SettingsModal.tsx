@@ -5,6 +5,7 @@ import { ThemeSelector } from "../parts/ThemeSelector";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { ServerURLInput } from "../parts/ServerURLInput";
 import { ResetAllSettingsButton } from "../parts/buttons/ResetAllSettingsButton";
+import { TimerSelector } from "../parts/TimerSelector";
 
 export const SettingsModal = ({ modalState, serverContent, setServerContent, setServerChanged }: { modalState: UseOverlayStateReturn, serverContent: string, setServerContent: Dispatch<SetStateAction<string>>, setServerChanged: Dispatch<SetStateAction<boolean>> }) => {
     const [isServerValid, setIsServerValid] = useState(true);
@@ -36,6 +37,8 @@ export const SettingsModal = ({ modalState, serverContent, setServerContent, set
                             <DefaultCategoryDropdown />
                             <Label>Theme</Label>
                             <ThemeSelector />
+                            <Label>Timer Style</Label>
+                            <TimerSelector />
                             <Label>Reset All Settings</Label>
                             <ResetAllSettingsButton />
                         </div>
