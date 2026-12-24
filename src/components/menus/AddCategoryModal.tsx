@@ -2,10 +2,10 @@ import { Button, Description, FieldError, Form, Input, Label, ListBox, Modal, Se
 import { CogIcon } from "../parts/icons/icons";
 import data from "../../data/data.json";
 import { useContext, useState } from "react";
-import { CategoryData, SetCategoryData } from "../../utils/data";
 import { newCategory } from "../../utils/api";
 import { Status } from "../../utils/enums/Status";
 import { error } from "@tauri-apps/plugin-log";
+import { CategoryData, SetCategoryData } from "../../utils/context/categoryData";
 
 export const AddCategoryModal = ({ modalState }: { modalState: UseOverlayStateReturn }) => {
     const categories = useContext(CategoryData);

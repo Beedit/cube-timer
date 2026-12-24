@@ -1,11 +1,12 @@
 import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, ToggleButton } from "@heroui/react";
 import { type Solve } from "../../utils/interfaces/Solve";
 import { BinIcon, NoIcon, ThreeCubeIcon } from "../parts/icons/icons";
-import { getFormattedTimeFromMS, getFormattedTime, SetSolveListData } from "../../utils/data";
+import { getFormattedTimeFromMS, getFormattedTime } from "../../utils/data";
 import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";
 import { useContext, useState } from "react";
 import { Status } from "../../utils/enums/Status";
+import { SetSolveListData } from "../../utils/context/solveListData";
 
 export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateReturn, solve: Solve }) => {
     const setSolveListData = useContext(SetSolveListData);

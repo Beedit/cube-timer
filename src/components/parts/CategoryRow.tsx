@@ -1,9 +1,11 @@
 import { Table } from "@heroui/react";
 import type { Category } from "../../utils/interfaces/Category";
 import { useContext } from "react";
-import { getSolveCount, SetCategoryData, SolveListData } from "../../utils/data";
+import { getSolveCount } from "../../utils/data";
 import { deleteCategory } from "../../utils/api";
 import { DeleteButton } from "./buttons/DeleteButton";
+import { SetCategoryData } from "../../utils/context/categoryData";
+import { SolveListData } from "../../utils/context/solveListData";
 
 const CategoryRow = ({ category }: { category: Category }) => {
     const updateCategory = useContext(SetCategoryData);

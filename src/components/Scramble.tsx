@@ -1,9 +1,9 @@
 "use client";
 import { useContext, useEffect } from "react";
 import GlassBox from "./parts/GlassBox";
-import { SetTimeData, TimeData } from "../utils/data";
 import { getSetting } from "../utils/config";
 import { isCategory } from "../utils/interfaces/Category";
+import { TimeData, SetTimeData } from "../utils/context/timeData";
 export default function Scramble() {
     const time = useContext(TimeData);
     const editTimeData = useContext(SetTimeData);

@@ -1,7 +1,7 @@
 import { Table, TableBody } from "@heroui/react";
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import CategoryRow from "./CategoryRow";
-import { CategoryData } from "../../utils/data";
+import { CategoryData } from "../../utils/context/categoryData";
 
 export default function CategoryTable() {
     const [children, setChildren] = useState<ReactNode[]>();

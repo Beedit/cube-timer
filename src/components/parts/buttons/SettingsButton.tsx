@@ -3,8 +3,10 @@ import { CogIcon } from "../icons/icons";
 import { useContext, useState } from "react";
 import { getSetting, updateSetting } from "../../../utils/config";
 import { SettingsModal } from "../../menus/SettingsModal";
-import { reloadServer, SetCategoryData, SetSolveListData } from "../../../utils/data";
+import { reloadServer } from "../../../utils/data";
 import { info } from "@tauri-apps/plugin-log";
+import { SetCategoryData } from "../../../utils/context/categoryData";
+import { SetSolveListData } from "../../../utils/context/solveListData";
 
 export const SettingsButton = () => {
     const settingsModalState = useOverlayState({

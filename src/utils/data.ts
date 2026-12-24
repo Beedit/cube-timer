@@ -1,107 +1,13 @@
-import type { TimeAction } from "./interfaces/actions/TimeAction";
-import cstimer from "cstimer_module";
-import type { Time } from "./interfaces/Time";
-import { isCategory, isCategoryArray, type Category } from "./interfaces/Category";
+import { isCategoryArray } from "./interfaces/Category";
 import { type CategoryAction } from "./interfaces/actions/CategoryAction";
 import { getAllCategories, getAllSolves } from "./api";
 import { Status } from "../utils/enums/Status";
-import { createContext, type ActionDispatch } from "react";
+import { type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
-import { getRealTime, isSolve, isSolveArray, type Solve } from "./interfaces/Solve";
-import confetti from "@hiseb/confetti";
+import { getRealTime, isSolveArray, type Solve } from "./interfaces/Solve";
 import type { Result } from "./interfaces/Result";
 import { getSetting } from "./config";
 import { platform } from "@tauri-apps/plugin-os";
-import { isTimerTypes, type timerTypes } from "./types/timerTypes";
-
-const updateTimeData = (currentState: Time, action: TimeAction) => {
-    switch (action.type) {
-        case "time":
-            if (typeof action.data === "number") {
-                return { ...currentState, time: action.data };
-            }
-            return currentState;
-        case "date":
-            if (typeof action.data === "number") {
-                return { ...currentState, date: action.data };
-            }
-            return currentState;
-        case "scramble":
-            if (typeof action.data === "string") {
-                return { ...currentState, scramble: action.data };
-            }
-            return currentState;
-        case "category": {
-            if (isCategory(action.data)) {
-                const cat = action.data;
-                return { ...currentState, category: cat.categoryName, puzzle: cat.puzzleType };
-            }
-            return { ...currentState };
-        }
-        case "nextScramble": {
-            if (typeof currentState.puzzle === "string") {
-                return { ...currentState, scramble: cstimer.getScramble(currentState.puzzle) };
-            }
-            return { ...currentState };
-        }
-    }
-};
-
-const updateCategories = (currentState: Category[], action: CategoryAction) => {
-    switch (action.type) {
-        case "add": {
-            if (isCategory(action.data)) {
-                return [...currentState, action.data];
-            }
-            return currentState;
-        }
-        case "remove":
-            return currentState.filter(item => item.categoryName != action.data);
-        case "clear":
-            return [];
-    }
-};
-
-const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
-    switch (action.type) {
-        case "add": {
-            if (isSolve(action.data)) {
-                // Check if it is the fastest solve
-                const sol = getBestSolve(action.data.category, currentState);
-                if (sol.status == Status.Success && isSolve(sol.result) && sol.result.time > action.data.time) {
-                    confetti({ size: 3, velocity: 500, fade: true, count: 500 });
-                }
-                return [...currentState, action.data];
-            }
-            return currentState;
-        }
-        case "remove": {
-            if (action.data?.id) {
-                const id = action.data.id;
-                return currentState.filter(item => item.id != id);
-            }
-
-            return currentState;
-        }
-        case "editSolve": {
-            if (action.data?.id) {
-                const id = action.data.id;
-                const x = currentState.find(solve => solve.id == id);
-                if (!isSolve(action.data) && action.data.data && x) {
-                    return [...currentState.filter(item => item.id != id), {
-                        ...x,
-                        ...action.data.data,
-                    }].sort((a, b) => (a.date > b.date) ? 1 : -1);
-                }
-            }
-            return currentState;
-        }
-        case "clear":
-            return [];
-        default:
-            return currentState;
-    }
-};
 
 /**
  * Formats the time when given in ms
@@ -140,6 +46,11 @@ const getAoX = (times: Solve[], removeFromEachEnd: number) => {
     return getMean(times);
 };
 
+/**
+ * Gets a mean of the times provided.
+ * @param times A list of times
+ * @returns The mean of the times in ms. DNF averages will be returned as NaN
+ */
 const getMean = (times: Solve[]) => {
     let dnf = false;
     let c = 0;
@@ -279,47 +190,9 @@ const reloadServer = async (updateSolves: ActionDispatch<[action: SolveListActio
 
 export const isSetUp = Boolean(await getSetting("setupComplete"));
 
-export const timeInitialState: Time = {
-    time: 0,
-    date: 0,
-    scramble: "",
-    category: "",
-    puzzle: "333",
-};
-
-const { status: categoriesStatus, result: categoriesResult } = await getAllCategories();
-export const categoriesInitialState = (categoriesStatus == Status.Success && isCategoryArray(categoriesResult)) ? categoriesResult : [];
-
-const { status: solvesStatus, result: solvesResult } = await getAllSolves();
-export const solveListInitialState = (solvesStatus == Status.Success && isSolveArray(solvesResult)) ? solvesResult : [];
-
-const configTimerType = await getSetting("timerType");
-
-export const initialTimerType = (isTimerTypes(configTimerType)) ? configTimerType : "button";
-
-export const TimerType = createContext<timerTypes>(initialTimerType);
-export const SetTimerType = createContext<ActionDispatch<[data: timerTypes]>>(() => {
-    return;
-});
-
-export const TimeData = createContext<Time>(timeInitialState);
-export const SetTimeData = createContext<ActionDispatch<[action: TimeAction]>>(() => {
-    return;
-});
-
-export const CategoryData = createContext<Category[]>(categoriesInitialState);
-export const SetCategoryData = createContext<ActionDispatch<[action: CategoryAction]>>(() => {
-    return;
-});
-
-export const SolveListData = createContext<Solve[]>(solveListInitialState);
-export const SetSolveListData = createContext<ActionDispatch<[action: SolveListAction]>>(() => {
-    return;
-});
-
 const getOs = () => {
     if (typeof window === "undefined") return;
     return platform();
 };
 
-export { updateTimeData, getFormattedTimeFromMS, updateCategories, updateSolveList, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer, getOs };
+export { getFormattedTimeFromMS, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer, getOs };

@@ -1,6 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import GlassBox from "./parts/GlassBox";
-import { getFormattedTimeFromMS, getAoX, SolveListData, TimeData } from "../utils/data";
+import { getFormattedTimeFromMS, getAoX } from "../utils/data";
+import { SolveListData } from "../utils/context/solveListData";
+import { TimeData } from "../utils/context/timeData";
 
 export default function Infobox() {
     const solveData = useContext(SolveListData);

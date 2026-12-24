@@ -1,8 +1,9 @@
 import { useContext, type ReactNode } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import { SetSolveListData, SolveListData, TimeData } from "../../utils/data";
 import { setDnf, setPlusTwo } from "../../utils/api";
 import { Status } from "../../utils/enums/Status";
+import { SolveListData, SetSolveListData } from "../../utils/context/solveListData";
+import { TimeData } from "../../utils/context/timeData";
 
 export const KeyboardShortcuts = ({ children }: { children: ReactNode }) => {
     // Contexts
