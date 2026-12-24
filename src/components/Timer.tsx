@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useContext, useEffect, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from "react";
 import GlassBox from "./parts/GlassBox";
-import { SetSolveListData, SetTimeData, TimeData, TimerType } from "../utils/data";
 import { ButtonTimer } from "./parts/timers/ButtonTimer";
 import { toast } from "@heroui/react";
 import { submit, getSolveByID, setPlusTwo } from "../utils/api";
@@ -9,6 +8,9 @@ import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { error } from "@tauri-apps/plugin-log";
 import { InputTimer } from "./parts/timers/InputTimer";
+import { SetSolveListData } from "../utils/context/solveListData";
+import { TimeData, SetTimeData } from "../utils/context/timeData";
+import { TimerType } from "../utils/context/timerTypeData";
 
 export default function Timer({ isRunning, setRunning, mainAppReference }: { isRunning: boolean, setRunning: Dispatch<SetStateAction<boolean>>, mainAppReference: RefObject<HTMLDivElement | null> }) {
     const timerType = useContext(TimerType);

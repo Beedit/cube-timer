@@ -1,10 +1,10 @@
 "use client";
 import { Button, Dropdown, Header, Label } from "@heroui/react";
 import { useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { SetTimerType } from "../../utils/data";
 import { allTimerTypes, isTimerTypes } from "../../utils/types/timerTypes";
 import { updateSetting } from "../../utils/config";
 import { ArrowIcon } from "./icons/icons";
+import { SetTimerType } from "../../utils/context/timerTypeData";
 
 export function TimerSelector() {
     const [children, setChildren] = useState<ReactNode[]>();

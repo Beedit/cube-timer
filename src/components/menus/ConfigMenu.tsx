@@ -3,10 +3,12 @@ import { CogIcon } from "../parts/icons/icons";
 import { SetupServerPage } from "./config/SetupServerPage";
 import { useContext, useState } from "react";
 import { SetupThemePage } from "./config/SetupThemePage";
-import { reloadServer, SetCategoryData, SetSolveListData } from "../../utils/data";
+import { reloadServer } from "../../utils/data";
 import { FinalPage } from "./config/FinalPage";
 import { updateSetting } from "../../utils/config";
 import { DefaultCategoryPage } from "./config/DefaultCategoryPage";
+import { SetCategoryData } from "../../utils/context/categoryData";
+import { SetSolveListData } from "../../utils/context/solveListData";
 
 export const ConfigMenu = ({ firstTimeSetup, modalState }: { firstTimeSetup: boolean, modalState: UseOverlayStateReturn }) => {
     const setSolveListData = useContext(SetSolveListData);

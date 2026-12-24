@@ -2,12 +2,14 @@
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import GlassBox from "./parts/GlassBox";
 import SolveTableRow from "./parts/SolveTableRow";
-import { getFormattedTimeFromMS, getAoX, getBestSolve, getPreviousXSolves, SolveListData, TimeData, getBestAo5 } from "../utils/data";
+import { getFormattedTimeFromMS, getAoX, getBestSolve, getPreviousXSolves, getBestAo5 } from "../utils/data";
 import { Button, EmptyState, Surface, Table } from "@heroui/react";
 import { StopwatchIcon, ThreeCubeIcon } from "./parts/icons/icons";
 import { Status } from "../utils/enums/Status";
 import { isSolve } from "../utils/interfaces/Solve";
 import { BestSolveButton } from "./parts/buttons/BestSolveButton";
+import { SolveListData } from "../utils/context/solveListData";
+import { TimeData } from "../utils/context/timeData";
 
 export default function Solves({ hideGlass }: { hideGlass?: boolean }) {
     const [children, setChildren] = useState<ReactNode[]>();

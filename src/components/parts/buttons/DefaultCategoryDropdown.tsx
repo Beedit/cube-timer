@@ -4,7 +4,7 @@ import { useCallback, useContext, useEffect, useState, type ReactNode } from "re
 import type { Category } from "../../../utils/interfaces/Category";
 import { updateSetting } from "../../../utils/config";
 import { ArrowIcon } from "../icons/icons";
-import { CategoryData } from "../../../utils/data";
+import { CategoryData } from "../../../utils/context/categoryData";
 
 export default function DefaultCategoryDropdown({ postUseFunction }: { postUseFunction?: () => void }) {
     const [children, setChildren] = useState<ReactNode[]>();

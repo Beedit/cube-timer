@@ -1,10 +1,13 @@
 "use client";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { useReducer, useState } from "react";
-import { updateSolveList, categoriesInitialState, CategoryData, SetCategoryData, SetSolveListData, SetTimeData, SolveListData, solveListInitialState, TimeData, timeInitialState, updateCategories, updateTimeData, initialTimerType, TimerType, SetTimerType } from "../utils/data";
 import { Toast } from "@heroui/react";
 import { KeyboardShortcuts } from "../components/providers/KeyboardShortcuts";
 import type { timerTypes } from "../utils/types/timerTypes";
+import { updateCategories, categoriesInitialState, CategoryData, SetCategoryData } from "../utils/context/categoryData";
+import { updateSolveList, solveListInitialState, SolveListData, SetSolveListData } from "../utils/context/solveListData";
+import { updateTimeData, TimeData, SetTimeData, timeInitialState } from "../utils/context/timeData";
+import { initialTimerType, TimerType, SetTimerType } from "../utils/context/timerTypeData";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     const [currentSolveData, setSolveData] = useReducer(updateTimeData, timeInitialState);
