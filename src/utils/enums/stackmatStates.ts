@@ -1,7 +1,7 @@
 /**
  * Enum representing the state of a speedstacksTimer
  */
-export enum speedstacksState {
+export enum stackmatState {
     init,
     ready,
     running,
@@ -20,31 +20,31 @@ export enum speedstacksState {
 export const charToType = (character: string) => {
     switch (character) {
         case "I": {
-            return speedstacksState.init;
+            return stackmatState.init;
         }
         case "A": {
-            return speedstacksState.ready;
+            return stackmatState.ready;
         }
         case " ": {
-            return speedstacksState.running;
+            return stackmatState.running;
         }
         case "S": {
-            return speedstacksState.complete;
+            return stackmatState.complete;
         }
         case "L": {
-            return speedstacksState.lHand;
+            return stackmatState.lHand;
         }
         case "R": {
-            return speedstacksState.rHand;
+            return stackmatState.rHand;
         }
         case "C": {
-            return speedstacksState.bothHands;
+            return stackmatState.bothHands;
         }
         case "E": {
-            return speedstacksState.error;
+            return stackmatState.error;
         }
         default: {
-            return speedstacksState.error;
+            return stackmatState.error;
         }
     }
 };
