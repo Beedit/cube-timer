@@ -14,7 +14,6 @@ export const InputTimer = ({ submitSolve }: { submitSolve: (time: number, plusTw
         }
 
         const components = input.match(/.{1,2}/g)?.reverse();
-        console.log(components);
         components?.forEach((value, index) => {
             switch (index) {
                 case 0:
