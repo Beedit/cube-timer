@@ -11,6 +11,7 @@ import { InputTimer } from "./parts/timers/InputTimer";
 import { SetSolveListData } from "../utils/context/solveListData";
 import { TimeData, SetTimeData } from "../utils/context/timeData";
 import { TimerType } from "../utils/context/timerTypeData";
+import { SpeedstacksTimer } from "./parts/timers/SpeedstacksTimer";
 
 export default function Timer({ isRunning, setRunning, mainAppReference }: { isRunning: boolean, setRunning: Dispatch<SetStateAction<boolean>>, mainAppReference: RefObject<HTMLDivElement | null> }) {
     const timerType = useContext(TimerType);
@@ -58,7 +59,7 @@ export default function Timer({ isRunning, setRunning, mainAppReference }: { isR
                     break;
                 }
                 case "speedstacks": {
-                    setTimerElement(<ButtonTimer isRunning={isRunning} setRunning={setRunning} mainAppReference={mainAppReference} submitSolve={submitSolve} />);
+                    setTimerElement(<SpeedstacksTimer isRunning={isRunning} setRunning={setRunning} submitSolve={submitSolve} />);
                     break;
                 }
                 case "input": {
