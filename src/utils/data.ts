@@ -1,6 +1,6 @@
 import { isCategory, isCategoryArray } from "./interfaces/Category";
 import { type CategoryAction } from "./interfaces/actions/CategoryAction";
-import { deleteCategory, getAllCategories, getAllSolves } from "./api";
+import { deleteCategory, deleteSolve, getAllCategories, getAllSolves } from "./api";
 import { Status } from "../utils/enums/Status";
 import { type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
@@ -207,13 +207,26 @@ const removeCategory = async (category: string, currentCategory: string, updateC
                     data: category,
                 });
             } else {
-                toast("Cannot delete category due to a server error.");
+                toast("Cannot delete category due to a server error.", { variant: "danger" });
             }
         } else {
-            toast("Change your default category before deleting it!");
+            toast("Change your default category before deleting it!", { variant: "warning" });
         }
     } else {
-        toast("Cannot delete category you are currently using.");
+        toast("Cannot delete category you are currently using.", { variant: "warning" });
+    }
+};
+
+const removeSolve = async (solve: Solve, updateSolves: (arg0: SolveListAction) => void) => {
+    const res = await deleteSolve(solve.id);
+    if (res.status == Status.Success) {
+        toast("Solve deleted", { variant: "success" });
+        updateSolves({
+            type: "remove",
+            data: solve,
+        });
+    } else {
+        toast("Cannot delete solve due to a server error.");
     }
 };
 
@@ -229,4 +242,5 @@ export {
     reloadServer,
     getOs,
     removeCategory,
+    removeSolve,
 };

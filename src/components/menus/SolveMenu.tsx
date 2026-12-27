@@ -1,8 +1,8 @@
 import { type UseOverlayStateReturn, Button, Input, Modal, TextArea, toast, ToggleButton } from "@heroui/react";
 import { type Solve } from "../../utils/interfaces/Solve";
 import { BinIcon, NoIcon, ThreeCubeIcon } from "../parts/icons/icons";
-import { getFormattedTimeFromMS, getFormattedTime } from "../../utils/data";
-import { deleteSolve, setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
+import { getFormattedTimeFromMS, getFormattedTime, removeSolve } from "../../utils/data";
+import { setDnf, setNote, setPlusTwo, setScramble } from "../../utils/api";
 import * as he from "he";
 import { useContext, useState } from "react";
 import { Status } from "../../utils/enums/Status";
@@ -100,11 +100,7 @@ export const SolveMenu = ({ modalState, solve }: { modalState: UseOverlayStateRe
                             fullWidth
                             variant="danger"
                             onPress={() => {
-                                void deleteSolve(solve.id);
-                                setSolveListData({
-                                    type: "remove",
-                                    data: solve,
-                                });
+                                void removeSolve(solve, setSolveListData);
                                 modalState.close();
                             }}
                         >
