@@ -1,22 +1,19 @@
 import { Table } from "@heroui/react";
 import type { Category } from "../../utils/interfaces/Category";
 import { useContext } from "react";
-import { getSolveCount } from "../../utils/data";
-import { deleteCategory } from "../../utils/api";
+import { getSolveCount, removeCategory } from "../../utils/data";
 import { DeleteButton } from "./buttons/DeleteButton";
 import { SetCategoryData } from "../../utils/context/categoryData";
 import { SolveListData } from "../../utils/context/solveListData";
+import { TimeData } from "../../utils/context/timeData";
 
 const CategoryRow = ({ category }: { category: Category }) => {
     const updateCategory = useContext(SetCategoryData);
     const solveList = useContext(SolveListData);
+    const currentTimeData = useContext(TimeData);
 
     const delCatFromClientAndServer = (category: Category) => {
-        void deleteCategory(category.categoryName);
-        updateCategory({
-            type: "remove",
-            data: category.categoryName,
-        });
+        void removeCategory(category.categoryName, currentTimeData.category, updateCategory);
     };
 
     return (

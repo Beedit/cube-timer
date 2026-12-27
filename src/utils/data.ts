@@ -1,6 +1,6 @@
-import { isCategoryArray } from "./interfaces/Category";
+import { isCategory, isCategoryArray } from "./interfaces/Category";
 import { type CategoryAction } from "./interfaces/actions/CategoryAction";
-import { getAllCategories, getAllSolves } from "./api";
+import { deleteCategory, getAllCategories, getAllSolves } from "./api";
 import { Status } from "../utils/enums/Status";
 import { type ActionDispatch } from "react";
 import type { SolveListAction } from "./interfaces/actions/SolveListAction";
@@ -8,6 +8,7 @@ import { getRealTime, isSolveArray, type Solve } from "./interfaces/Solve";
 import type { Result } from "./interfaces/Result";
 import { getSetting } from "./config";
 import { platform } from "@tauri-apps/plugin-os";
+import { toast } from "@heroui/react";
 
 /**
  * Formats the time when given in ms
@@ -195,4 +196,37 @@ const getOs = () => {
     return platform();
 };
 
-export { getFormattedTimeFromMS, getAoX, getMean, getFormattedTime, getPreviousXSolves, getBestSolve, getBestAo5, getSolveCount, reloadServer, getOs };
+const removeCategory = async (category: string, currentCategory: string, updateCategory: (arg0: CategoryAction) => void) => {
+    const defaultCategory = await getSetting("defaultCategory");
+    if (category != currentCategory) {
+        if (isCategory(defaultCategory) && category != defaultCategory.categoryName) {
+            const res = await deleteCategory(category);
+            if (res.status == Status.Success) {
+                updateCategory({
+                    type: "remove",
+                    data: category,
+                });
+            } else {
+                toast("Cannot delete category due to a server error.");
+            }
+        } else {
+            toast("Change your default category before deleting it!");
+        }
+    } else {
+        toast("Cannot delete category you are currently using.");
+    }
+};
+
+export {
+    getFormattedTimeFromMS,
+    getAoX,
+    getMean,
+    getFormattedTime,
+    getPreviousXSolves,
+    getBestSolve,
+    getBestAo5,
+    getSolveCount,
+    reloadServer,
+    getOs,
+    removeCategory,
+};
