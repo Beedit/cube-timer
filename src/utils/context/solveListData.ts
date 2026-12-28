@@ -22,7 +22,7 @@ const updateSolveList = (currentState: Solve[], action: SolveListAction) => {
             if (isSolve(action.data)) {
                 // Check if it is the fastest solve
                 const sol = getBestSolve(action.data.category, currentState);
-                if (sol.status == Status.Success && isSolve(sol.result) && sol.result.time > action.data.time) {
+                if (sol.status == Status.Success && isSolve(sol.result) && sol.result.time > action.data.time && !action.noConfetti) {
                     confetti({ size: 3, velocity: 500, fade: true, count: 500 });
                 }
                 return [...currentState, action.data];

@@ -159,25 +159,34 @@ const getSolveCount = (solvesList: Solve[], category?: string) => {
 };
 
 const reloadServer = async (updateSolves: ActionDispatch<[action: SolveListAction]>, updateCategories: ActionDispatch<[action: CategoryAction]>) => {
+    await reloadCategories(updateCategories);
+    await reloadSolves(updateSolves);
+};
+
+const reloadSolves = async (updateSolves: ActionDispatch<[action: SolveListAction]>) => {
     updateSolves({
         type: "clear",
     });
 
-    updateCategories({
-        type: "clear",
-    });
-
     const solvesRes = await getAllSolves();
-    const categoriesRes = await getAllCategories();
 
     if (solvesRes.status == Status.Success && isSolveArray(solvesRes.result)) {
         solvesRes.result.forEach((solve) => {
             updateSolves({
                 type: "add",
                 data: solve,
+                noConfetti: true,
             });
         });
     }
+};
+
+const reloadCategories = async (updateCategories: ActionDispatch<[action: CategoryAction]>) => {
+    updateCategories({
+        type: "clear",
+    });
+
+    const categoriesRes = await getAllCategories();
 
     if (categoriesRes.status == Status.Success && isCategoryArray(categoriesRes.result)) {
         categoriesRes.result.forEach((category) => {
@@ -243,4 +252,6 @@ export {
     getOs,
     removeCategory,
     removeSolve,
+    reloadCategories,
+    reloadSolves,
 };

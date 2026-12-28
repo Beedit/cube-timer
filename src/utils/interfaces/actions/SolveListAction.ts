@@ -11,4 +11,5 @@ export interface SolveListAction {
             note?: string
         }
     }
+    noConfetti?: boolean
 }
