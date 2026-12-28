@@ -93,31 +93,28 @@ export const ConfigMenu = ({ firstTimeSetup, modalState }: { firstTimeSetup: boo
         return pages[page];
     };
 
+    // PressResponder erorr is here. smth to do with <Modal>
     return (
-        <Modal isOpen={modalState.isOpen}>
-            <Modal.Backdrop>
-                <Modal.Container size="lg">
-                    <Modal.Dialog>
-                        <Modal.CloseTrigger />
-                        <Modal.Header>
-                            <Modal.Icon>
-                                <CogIcon />
-                            </Modal.Icon>
-                            <Modal.Heading><b>{getPage().header}</b></Modal.Heading>
-                        </Modal.Header>
-                        <Modal.Body>
-                            <div className="grid gap-3">
-                                {getPage().page}
-                                <div className="">
-                                    {getPage().button}
-                                </div>
+        <Modal.Backdrop isOpen={modalState.isOpen}>
+            <Modal.Container size="lg">
+                <Modal.Dialog>
+                    <Modal.Header>
+                        <Modal.Icon>
+                            <CogIcon />
+                        </Modal.Icon>
+                        <Modal.Heading><b>{getPage().header}</b></Modal.Heading>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <div className="grid gap-3">
+                            {getPage().page}
+                            <div className="">
+                                {getPage().button}
                             </div>
-                        </Modal.Body>
-                        <Modal.Footer />
-                    </Modal.Dialog>
-                </Modal.Container>
-            </Modal.Backdrop>
-
-        </Modal>
+                        </div>
+                    </Modal.Body>
+                    <Modal.Footer />
+                </Modal.Dialog>
+            </Modal.Container>
+        </Modal.Backdrop>
     );
 };
