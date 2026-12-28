@@ -1,4 +1,8 @@
-export const allTimerTypes = ["button", "speedstacks", "input"];
+export const allTimerTypes = [
+    "button",
+    // "speedstacks",
+    "input",
+];
 
 export type timerTypes = typeof allTimerTypes[number];
 
