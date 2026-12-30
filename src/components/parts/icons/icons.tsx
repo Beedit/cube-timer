@@ -1,5 +1,5 @@
 import { FontAwesomeIcon, type AnimationProps } from "@fortawesome/react-fontawesome";
-import { faHeart, faCogs, faArrowUpRightFromSquare, faOtter, faTableCells, faAngleRight, faBars, faTrashCan, faPencil, faBan, faStopwatch, faRankingStar } from "@fortawesome/free-solid-svg-icons";
+import { faHeart, faCogs, faArrowUpRightFromSquare, faOtter, faTableCells, faAngleRight, faBars, faTrashCan, faPencil, faBan, faStopwatch, faRankingStar, faRotate } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { IconProps } from "../../../utils/interfaces/IconProps";
 
@@ -79,4 +79,21 @@ const TopRankingIcon = (props: IconProps) => {
     return <Icon icon={faRankingStar} props={{ isText: true, ...props }} />;
 };
 
-export { HeartIcon, CogIcon, LinkIcon, OtterIcon, ThreeCubeIcon, ArrowIcon, BarsIcon, BinIcon, EditIcon, NoIcon, StopwatchIcon, TopRankingIcon };
+const RotateIcon = (props: IconProps) => {
+    return <Icon icon={faRotate} props={{ isText: true, ...props }} />;
+};
+
+export { HeartIcon,
+    CogIcon,
+    LinkIcon,
+    OtterIcon,
+    ThreeCubeIcon,
+    ArrowIcon,
+    BarsIcon,
+    BinIcon,
+    EditIcon,
+    NoIcon,
+    StopwatchIcon,
+    TopRankingIcon,
+    RotateIcon,
+};
