@@ -1,5 +1,5 @@
 "use client";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useRef } from "react";
 import GlassBox from "./parts/GlassBox";
 import { getSetting } from "../utils/config";
 import { isCategory } from "../utils/interfaces/Category";
@@ -9,6 +9,7 @@ import { Button } from "@heroui/react";
 export default function Scramble() {
     const time = useContext(TimeData);
     const editTimeData = useContext(SetTimeData);
+    const refreshButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const f = async () => {
@@ -22,6 +23,7 @@ export default function Scramble() {
 
     const refreshScramble = () => {
         editTimeData({ type: "nextScramble" });
+        refreshButtonRef.current?.blur();
     };
 
     return (
@@ -31,7 +33,7 @@ export default function Scramble() {
                     {time.scramble}
                 </div>
                 <div>
-                    <Button onPress={refreshScramble}>
+                    <Button ref={refreshButtonRef} onPress={refreshScramble}>
                         <RotateIcon />
                     </Button>
                 </div>
